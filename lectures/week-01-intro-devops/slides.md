@@ -93,6 +93,13 @@ style: |
 * **S - Sharing:** การแบ่งปันองค์ความรู้ โค้ด และเครื่องมือร่วมกัน
 ---
 
+## DORA Metrics: 4 ตัวชี้วัดระดับโลก
+1. **Deployment Frequency:** ความถี่ในการ Deploy ขึ้น Production (Elite = หลายครั้งต่อวัน)
+2. **Lead Time for Changes:** เวลาตั้งแต่เริ่ม Commit โค้ดจนขึ้น Production (Elite < 1 วัน)
+3. **Change Failure Rate:** อัตราส่วนของการ Deploy ที่ทำให้ระบบล่ม (Elite < 5% - 15%)
+4. **Time to Restore Service (MTTR):** เวลาเฉลี่ยในการกู้ระบบเมื่อเกิดปัญหา (Elite < 1 ชม.)
+---
+
 ## ภาพรวม DevOps Toolchain ตลอดภาคการศึกษา
 * **Code & Version Control:** Git, GitHub
 * **Containerization:** Docker, Docker Compose
