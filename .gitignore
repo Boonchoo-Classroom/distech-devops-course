@@ -19,3 +19,7 @@ env/
 *.tfstate.*
 .terraform/
 .terraform.lock.hcl
+
+# เอกสารประกอบ
+*.docx
+*.png

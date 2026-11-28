@@ -36,6 +36,68 @@ distech-devops-course/
 
 ---
 
+## 🚀 การเริ่มต้นใช้งานสำหรับนิสิต (Getting Started for Students)
+
+Repository นี้ถูกจัดทำเป็น **GitHub Template Repository** เพื่อให้นิสิตแต่ละคนนำไปใช้เป็นพื้นที่ส่งงาน ปฏิบัติการ Lab และจัดทำ Portfolio ตลอดทั้งภาคการศึกษา
+
+### 1. การสร้าง Repository ส่วนตัวจาก Template
+1. เข้าไปที่หน้า Repository หลักของรายวิชานี้บน GitHub
+2. คลิกปุ่มสีเขียว **"Use this template"** ➡️ เลือก **"Create a new repository"**
+3. **ตั้งค่า Repository ของตนเอง:**
+   * **Repository name:** ตั้งชื่อตามรูปแบบ `devops-2026-<หมู่>-<รหัสนิสิต>` (เช่น `devops-2026-880-66012345`)
+   * **Visibility:** เลือกเป็น **`Private`** (เพื่อความปลอดภัยของ Cloud Secrets และป้องกันการคัดลอกโค้ด)
+4. **เพิ่มอาจารย์และผู้ช่วยสอน (TA) เป็น Collaborator:**
+   * ไปที่แท็บ **Settings** ของ Repo ตนเอง ➡️ เลือกเมนู **Collaborators** (แถบซ้าย)
+   * คลิก **Add people** แล้วค้นหา GitHub Username ของอาจารย์ผู้สอน
+5. **Clone ลงสู่เครื่องคอมพิวเตอร์ของตนเอง:**
+   ```bash
+   git clone https://github.com/<your-username>/devops-2026-<student-id>.git
+   cd devops-2026-<student-id>
+   ```
+
+---
+
+### 2. การดึงเนื้อหาอัปเดตจากอาจารย์ (Syncing with Upstream)
+
+เนื่องจาก Repository ที่สร้างจาก Template จะแยกตัวเป็นอิสระจากคลังข้อมูลหลัก **หากอาจารย์มีการอัปเดตสไลด์ โค้ดตัวอย่าง หรือคู่มือ Lab ใหม่ระหว่างภาคการศึกษา** นิสิตสามารถดึงเนื้อหาใหม่เข้ามาสู่ Repo ของตนเองได้ง่ายๆ ผ่าน Git CLI ดังนี้:
+
+#### สเต็ปที่ 1: ผูก Remote ต้นทาง (ทำครั้งแรกครั้งเดียว)
+เปิด Terminal ในโฟลเดอร์โปรเจกต์ของตนเอง แล้วเพิ่ม Remote ชี้ไปยัง Repo หลักของอาจารย์โดยตั้งชื่อว่า `upstream`:
+```bash
+# ตรวจสอบ remote เดิม (จะมีแค่ origin ของตนเอง)
+git remote -v
+
+# เพิ่ม remote ต้นทางของรายวิชา
+git remote add upstream https://github.com/Boonchoo-Classroom/distech-devops-course.git
+
+# ตรวจสอบความถูกต้อง (ต้องเห็นทั้ง origin และ upstream)
+git remote -v
+```
+
+#### สเต็ปที่ 2: ดึงเนื้อหาใหม่เมื่ออาจารย์แจ้งอัปเดต
+ทุกครั้งที่อาจารย์ประกาศว่ามีสไลด์ใหม่หรือแก้โจทย์ Lab ให้นิสิตรันชุดคำสั่งนี้:
+```bash
+# 1. ตรวจสอบว่าโค้ดปัจจุบันในเครื่องตนเอง Commit หรือ Stash เก็บไว้เรียบร้อยแล้ว
+git status
+
+# 2. ดึงข้อมูลอัปเดตล่าสุดจากอาจารย์
+git fetch upstream
+
+# 3. สลับมาที่กิ่ง main ของตนเอง
+git checkout main
+
+# 4. รวมเนื้อหาใหม่จาก upstream เข้ากิ่ง main
+git merge upstream/main --allow-unrelated-histories -m "chore: sync course updates from upstream"
+
+# 5. Push การอัปเดตขึ้น GitHub ส่วนตัวของตนเอง
+git push origin main
+```
+
+> [!TIP]
+> **กรณีเกิด Merge Conflict:** หากนิสิตมีการแก้ไขไฟล์ในโฟลเดอร์เดียวกับที่อาจารย์อัปเดต Git จะแจ้งเตือน Conflict ให้นิสิตเปิดไฟล์นั้นใน VS Code แล้วเลือกการเปลี่ยนแปลงที่ต้องการ จากนั้นสั่ง `git add <file>` และ `git commit` เพื่อจบการผสานโค้ดตามปกติ
+
+---
+
 ## 📅 ตารางการเรียนการสอน (Weekly Roadmap)
 
 | สัปดาห์ | หัวข้อเนื้อหา | สื่อการสอน (Lecture) | คู่มือปฏิบัติการ (Lab) | Stack / Tools |
