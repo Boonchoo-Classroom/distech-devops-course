@@ -86,6 +86,16 @@ style: |
   - จำกัด RAM เช่น `--memory="512m"` (เกินกว่านี้โดน OOMKilled)
 ---
 
+## เบื้องหลัง Linux: Namespaces & Cgroups
+* **Linux Namespaces (มุมมองสิ่งที่เห็น):**
+  - **PID:** ทำให้แอปใน Container เห็นตัวเองเป็น PID 1
+  - **NET:** มี IP และ Port แยกอิสระจากเครื่อง Host
+  - **MNT:** มองเห็นเฉพาะ Root File System ของ Container ตัวเอง
+* **Control Groups / cgroups (ทรัพยากรที่ใช้ได้):**
+  - จำกัด CPU คอร์ เช่น `--cpus="1.5"`
+  - จำกัด RAM เช่น `--memory="512m"` (เกินกว่านี้โดน OOMKilled)
+---
+
 ## คำสั่งสำคัญใน Dockerfile
 ```dockerfile
 # 1. ฐานรากของระบบ
