@@ -5,27 +5,27 @@
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **วิเคราะห์ข้อจำกัดของ Unstructured Text Logs** และเปลี่ยนผ่านสู่มาตรฐาน **Structured JSON Logging**
-2. **เข้าใจสถาปัตยกรรมของ Centralized Logging Pipeline:** Log Generator ➡️ Log Shipper/Agent ➡️ Central Storage (Google Cloud Logging / Grafana Loki) ➡️ Visualization
+2. **เข้าใจสถาปัตยกรรมของ Centralized Logging Pipeline:** Log Generator -> Log Shipper/Agent -> Central Storage (Google Cloud Logging / Grafana Loki) -> Visualization
 3. **เข้าใจหลักการของ Distributed Tracing:** Spans, Root Span, Trace Context Propagation (W3C `traceparent`) ข้ามขอบเขตของ Microservices
 4. **นำมาตรฐาน OpenTelemetry (OTel)** มาใช้ในการ Instrument โค้ดเพื่อเก็บข้อมูล Telemetry
 5. **สร้างระบบ Correlation ระหว่าง Logs และ Traces:** การแนบ `trace_id` ลงใน Log ทุกบรรทัดเพื่อคลิกข้ามไปดูจังหวะที่ระบบช้าได้ทันที
 
 ---
 
-## 📜 2. Unstructured vs Structured Logging
+## 2. Unstructured vs Structured Logging
 
 ในระบบดั้งเดิม นักพัฒนามักใช้คำสั่ง `print()` แบบข้อความธรรมดา:
 
 ```text
-❌ Unstructured Log (ยากต่อการค้นหาและวิเคราะห์):
+[ไม่ผ่าน] Unstructured Log (ยากต่อการค้นหาและวิเคราะห์):
 2026-11-27 10:15:20 ERROR User 104 failed to checkout with payment gateway timeout
 
 • ปัญหา: คอมพิวเตอร์ไม่เข้าใจความหมาย ถ้าจะกรองต้องเขียน Regex ซับซ้อนและกิน CPU สูง
 -------------------------------------------------------------------------------------
-✅ Structured JSON Log (มาตรฐานสากลระดับ Production):
+[ผ่าน] Structured JSON Log (มาตรฐานสากลระดับ Production):
 {
   "timestamp": "2026-11-27T10:15:20.123Z",
   "level": "ERROR",
@@ -44,7 +44,7 @@
 
 ---
 
-## 🔍 3. ทำไมต้องมี Distributed Tracing?
+## 3. ทำไมต้องมี Distributed Tracing?
 
 ในยุคของ Microservices คำขอ 1 ครั้งจากผู้ใช้อาจวิ่งผ่านบริการย่อยนับสิบตัว:
 
@@ -61,7 +61,7 @@
 
 ---
 
-## 💻 4. ตัวอย่างการเขียน Structured Logger ใน Python (FastAPI)
+## 4. ตัวอย่างการเขียน Structured Logger ใน Python (FastAPI)
 
 ```python
 import logging
@@ -103,7 +103,7 @@ async def add_correlation_id(request: Request, call_next):
 
 ---
 
-## ❓ 5. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 5. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. เมื่อเกิดข้อผิดพลาดระดับ Production ทำไมการมี `trace_id` กำกับอยู่ในไฟล์ Log จึงช่วยลดเวลา MTTR (Mean Time to Restore) ของวิศวกรได้อย่างมหาศาล?
 2. กฎบัตร W3C Trace Context มีความสำคัญอย่างไรในการส่งข้อมูลข้าม Microservices ที่พัฒนาด้วยภาษาโปรแกรมต่างกัน (เช่น Go คุยกับ Python)?
 3. การตั้ง Log Level เช่น `DEBUG` ในสภาพแวดล้อม Production ก่อให้เกิดผลกระทบเชิงลบด้านใดบ้างต่อระบบและค่าใช้จ่ายคลาวด์?

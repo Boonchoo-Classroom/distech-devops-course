@@ -1,50 +1,84 @@
-# DevOps Sample Application (Python FastAPI)
+# DevOps Multi-Tier Sample Application (PHP + Python FastAPI)
 
-โปรเจกต์ตัวอย่างสำหรับใช้ประกอบการเรียนวิชา 03659331-66 ใช้ในการฝึกเขียน Dockerfile, Docker Compose, GitHub Actions (CI/CD), และ Deploy สู่ Google Cloud Run
-
----
-
-## 🚀 วิธีการทดสอบรันในเครื่อง (Local Development)
-
-### 1. รันโดยตรงด้วย Python
-```bash
-# 1. สร้าง Virtual Environment
-python3 -m venv venv
-source venv/bin/activate  # บน Windows ใช้: venv\Scripts\activate
-
-# 2. ติดตั้ง Dependencies
-pip install -r requirements.txt
-
-# 3. รัน Unit Test
-pytest tests/ -v
-
-# 4. สตาร์ตเซิร์ฟเวอร์
-uvicorn src.main:app --reload --port 8080
-```
-เปิดเบราว์เซอร์ไปที่: `http://localhost:8080` หรือ `http://localhost:8080/docs` (Swagger UI)
+โปรเจกต์ตัวอย่างสำหรับใช้ประกอบการเรียนวิชา **03659331-66 การพัฒนา การผสาน และการส่งมอบซอฟต์แวร์แบบต่อเนื่อง (DevOps & CI/CD)**  
+ออกแบบตามสถาปัตยกรรม 2-Tier Distributed Application:
+* **Frontend (หน้าบ้าน):** PHP 8.2 + Apache ให้บริการหน้าเว็บ Dashboard แบบ Responsive
+* **Backend (หลังบ้าน):** Python 3.11 + FastAPI ให้บริการ RESTful API
 
 ---
 
-### 2. รันด้วย Docker
-```bash
-# 1. Build Image
-docker build -t devops-sample-app:latest .
+## โครงสร้างโฟลเดอร์
 
-# 2. Run Container
-docker run -d -p 8080:8080 --name my-app devops-sample-app:latest
-
-# 3. ดู Logs
-docker logs -f my-app
+```text
+sample-app/
+├── backend/                  # REST API Service (Python FastAPI)
+│   ├── Dockerfile            # Container specification สำหรับ Backend
+│   ├── requirements.txt      # Python dependencies
+│   ├── src/                  # Source code (main.py)
+│   └── tests/                # Automated Unit Tests (pytest)
+├── frontend/                 # Web Interface (PHP 8.2)
+│   ├── Dockerfile            # Container specification สำหรับ Frontend
+│   ├── src/                  # PHP source code (index.php)
+│   └── tests/                # Automated PHP Syntax Tests (test_syntax.php)
+├── docker-compose.yml        # Multi-container orchestration
+├── README.md
+└── .github/workflows/
+    ├── ci.yml                # Multi-service Continuous Integration pipeline
+    └── cd.yml                # Continuous Deployment pipeline
 ```
 
 ---
 
-### 3. รันด้วย Docker Compose
-```bash
+## วิธีการทดสอบรันในเครื่อง (Local Development บน Windows)
+
+### 1. วิธีที่สะดวกที่สุด: รันด้วย Docker Compose (แนะนำ)
+เปิด Windows Terminal (PowerShell) ในโฟลเดอร์ `sample-app/`:
+```powershell
+# สั่ง build และ start คอนเทนเนอร์ทั้งหมด
 docker compose up -d --build
-```
-ตรวจสอบสถานะ:
-```bash
+
+# ตรวจสอบสถานะการทำงาน
 docker compose ps
-docker compose down
 ```
+
+* **เปิดเข้าใช้งานผ่านเบราว์เซอร์:**
+  * **Frontend Web UI (PHP):** [http://localhost:8000](http://localhost:8000) (หน้าบ้านทดสอบยิง Request ข้ามคอนเทนเนอร์)
+  * **Backend REST API (FastAPI):** [http://localhost:8080](http://localhost:8080)
+  * **API Interactive Swagger Docs:** [http://localhost:8080/docs](http://localhost:8080/docs)
+
+* **ดู Log และการหยุดทำงาน:**
+  ```powershell
+  # ดู Log รวม
+  docker compose logs -f
+
+  # ดูเฉพาะ Frontend หรือ Backend
+  docker compose logs -f frontend
+  docker compose logs -f backend
+
+  # สั่งหยุดคอนเทนเนอร์
+  docker compose down
+  ```
+
+---
+
+### 2. การรัน Unit Test แยกส่วนในเครื่อง
+* **ทดสอบ Backend (Python):**
+  ```powershell
+  cd backend
+  python -m venv .venv
+  .venv\Scripts\Activate.ps1
+  pip install -r requirements.txt
+  pytest tests/ -v
+  ```
+* **ทดสอบ Frontend (PHP) ผ่าน Docker:**
+  ```powershell
+  docker run --rm -v ${PWD}/frontend:/app -w /app php:8.2-cli php tests/test_syntax.php
+  ```
+
+---
+
+## CI/CD Pipeline
+* **Continuous Integration (`.github/workflows/ci.yml`):**
+  1. `test-backend`: รัน Flake8 Lint และ Pytest สำหรับ Python Backend
+  2. `test-frontend`: รัน PHP Syntax Check และ Lint สำหรับ PHP Frontend
+  3. `build-containers`: รัน Docker Build แบบ Matrix ขนานกันทั้ง 2 Image

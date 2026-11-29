@@ -5,7 +5,7 @@
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **เข้าใจปรัชญาของ Infrastructure as Code (IaC):** การจัดการคลาวด์และเน็ตเวิร์กเสมือนโค้ดโปรแกรม (Version Control, Reviewable, Reproducible)
 2. **เปรียบเทียบแนวคิด Declarative (สิ่งที่ต้องการ) vs Imperative (ขั้นตอนคำสั่ง)**
@@ -15,17 +15,17 @@
 
 ---
 
-## 🏗️ 2. ทำไมต้องใช้ Infrastructure as Code (IaC)?
+## 2. ทำไมต้องใช้ Infrastructure as Code (IaC)?
 
 ในอดีต การสร้าง Server, Database, หรือ Firewall บน Cloud ทำผ่านการคลิกหน้าเว็บคอนโซล (ClickOps):
 
 ```text
-  ❌ ปัญหาของ ClickOps (สร้างด้วยการคลิก):
+  [ไม่ผ่าน] ปัญหาของ ClickOps (สร้างด้วยการคลิก):
   • จดจำไม่ได้ว่าใครกดเปิดอะไรไว้บ้าง (Human Error สูง)
   • ไม่สามารถทำซ้ำได้ (จะเปิด Dev, Staging, Prod ให้เหมือนกันเป๊ะๆ ทำได้ยากมาก)
   • เกิดอาการ "Configuration Drift" (การตั้งค่าเพี้ยนไปจากเดิมโดยไม่มีประวัติบันทึก)
 
-  ✅ ข้อดีของ Infrastructure as Code (Terraform):
+  [ผ่าน] ข้อดีของ Infrastructure as Code (Terraform):
   • สเปกต์ของคลาวด์อยู่ในไฟล์ Text (.tf) บันทึกเข้า Git ตรวจสอบย้อนหลังได้
   • ทำซ้ำได้ 100% (สร้าง Environment ใหม่ทั้งชุดได้ใน 1 นาที)
   • ทำลายและสร้างใหม่ได้ตามต้องการ ประหยัดค่าใช้จ่าย
@@ -33,11 +33,11 @@
 
 ---
 
-## 📋 3. Declarative vs Imperative Approach
+## 3. Declarative vs Imperative Approach
 
 ```text
 1. Imperative (สไตล์ Shell Script / gcloud CLI): "บอกวิธีทำทีละสเต็ป"
-   • "สร้าง VM ขึ้นมา 1 ตัว ➡️ ตรวจสอบว่าเสร็จไหม ➡️ เปิด Port 80 ➡️ ถ้ามีอยู่แล้วให้ข้าม"
+   • "สร้าง VM ขึ้นมา 1 ตัว -> ตรวจสอบว่าเสร็จไหม -> เปิด Port 80 -> ถ้ามีอยู่แล้วให้ข้าม"
    • ปัญหา: เขียนยาก ต้องดักเงื่อนไข if-else มากมายเพื่อไม่ให้สร้างซ้ำ
 
 2. Declarative (สไตล์ Terraform / HCL): "บอกผลลัพธ์สุดท้ายที่ต้องการ (Desired State)"
@@ -47,7 +47,7 @@
 
 ---
 
-## 🗂️ 4. หัวใจสำคัญ: The Terraform State File (`terraform.tfstate`)
+## 4. หัวใจสำคัญ: The Terraform State File (`terraform.tfstate`)
 
 Terraform รู้ได้อย่างไรว่าอะไรถูกสร้างไปแล้ว? คำตอบคือ **State File**:
 
@@ -56,13 +56,13 @@ Terraform รู้ได้อย่างไรว่าอะไรถูก�
    "ฉันต้องการ Bucket A"  <═════>   "จำไว้ว่า Bucket A ถูกสร้างแล้ว"  <═════>   GCS: gs://my-bucket-a
 ```
 
-> ⚠️ **กฎเหล็กของ Terraform State:**
+> [ข้อควรระวัง] **กฎเหล็กของ Terraform State:**
 > 1. **ห้าม Commit `terraform.tfstate` เข้า Git เด็ดขาด!** เพราะใน State อาจมี Sensitive Data หรือ Password ที่สร้างขึ้นมา
 > 2. **ต้องเก็บไว้บน Remote Backend (เช่น GCS Bucket หรือ Terraform Cloud)** เพื่อให้ทีมทำงานร่วมกันได้ และมีระบบ **State Locking** ป้องกันไม่ให้คนสองคนสั่ง Apply พร้อมกันจน State พัง
 
 ---
 
-## 💻 5. ตัวอย่างโค้ด Terraform สำหรับสร้าง Google Cloud Run (`main.tf`)
+## 5. ตัวอย่างโค้ด Terraform สำหรับสร้าง Google Cloud Run (`main.tf`)
 
 ```hcl
 terraform {
@@ -129,7 +129,7 @@ output "service_url" {
 
 ---
 
-## 🛠️ 6. วงจรคำสั่ง Terraform Workflow
+## 6. วงจรคำสั่ง Terraform Workflow
 
 ```text
   [ 1. terraform init ]   ──> ดาวน์โหลด Provider Plugins ที่จำเป็น (เช่น Google Cloud Provider)
@@ -146,7 +146,7 @@ output "service_url" {
 
 ---
 
-## ❓ 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. คำสั่ง `terraform plan` กับ `terraform apply` แตกต่างกันอย่างไร และทำไมในระดับองค์กรจึงต้องสั่ง `plan` ให้ทีม Review ก่อนสั่ง `apply` เสมอ?
 2. อาการ "Configuration Drift" คืออะไร และ Terraform สามารถตรวจจับปัญหานี้ได้อย่างไร?
 3. เพราะเหตุใดเราจึงต้องจัดเก็บ `terraform.tfstate` ไว้บน Remote Backend (เช่น GCS) พร้อมเปิดระบบ State Locking แทนที่จะเก็บไว้ในเครื่องของตนเอง?

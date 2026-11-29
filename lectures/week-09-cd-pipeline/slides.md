@@ -47,7 +47,7 @@ style: |
 2. Deployment Strategies (Rolling, Blue-Green, Canary)
 3. ปัญหาความปลอดภัยของ Long-lived Service Account Keys
 4. ก้าวสู่ Keyless Security: Workload Identity Federation (WIF)
-5. สร้าง End-to-End Pipeline: Merge โค้ด ➡️ Deploy ขึ้น Cloud ทันที
+5. สร้าง End-to-End Pipeline: Merge โค้ด -> Deploy ขึ้น Cloud ทันที
 ---
 
 ## Delivery vs Deployment ต่างกันอย่างไร?
@@ -75,9 +75,9 @@ style: |
     ▼
 [GitHub Actions Triggered]
     │
-    ├── 1. Run Tests (Pytest) ──────────────> FAIL ❌ -> หยุด Pipeline
+    ├── 1. Run Tests (Pytest) ──────────────> FAIL [ไม่ผ่าน] -> หยุด Pipeline
     │                                          │
-    │                                          ▼ PASS ✔
+    │                                          ▼ PASS [ผ่าน]
     ├── 2. Authenticate to GCP (via WIF / OIDC)
     │
     ├── 3. Build & Push Image to Google Artifact Registry

@@ -7,12 +7,11 @@ on:
 env:
   PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
   GAR_LOCATION: asia-southeast1
-  SERVICE_NAME: devops-sample-app
   REPOSITORY: devops-repo
 
 jobs:
   deploy:
-    name: Build, Push & Deploy to Cloud Run
+    name: Build, Push & Deploy Multi-Tier Services
     runs-on: ubuntu-latest
 
     permissions:
@@ -36,17 +35,36 @@ jobs:
         run: |
           gcloud auth configure-docker ${{ env.GAR_LOCATION }}-docker.pkg.dev
 
-      - name: Build and Push Docker Image
+      # 1. Build and Deploy Backend
+      - name: Build and Push Backend Image
         uses: docker/build-push-action@v5
         with:
-          context: .
+          context: ./sample-app/backend
           push: true
-          tags: ${{ env.GAR_LOCATION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.REPOSITORY }}/${{ env.SERVICE_NAME }}:${{ github.sha }}
+          tags: ${{ env.GAR_LOCATION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.REPOSITORY }}/devops-backend:${{ github.sha }}
 
-      - name: Deploy to Cloud Run
+      - name: Deploy Backend to Cloud Run
+        id: deploy-backend
         uses: google-github-actions/deploy-cloudrun@v2
         with:
-          service: ${{ env.SERVICE_NAME }}
+          service: devops-backend
           region: ${{ env.GAR_LOCATION }}
-          image: ${{ env.GAR_LOCATION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.REPOSITORY }}/${{ env.SERVICE_NAME }}:${{ github.sha }}
+          image: ${{ env.GAR_LOCATION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.REPOSITORY }}/devops-backend:${{ github.sha }}
+          flags: '--allow-unauthenticated'
+
+      # 2. Build and Deploy Frontend
+      - name: Build and Push Frontend Image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./sample-app/frontend
+          push: true
+          tags: ${{ env.GAR_LOCATION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.REPOSITORY }}/devops-frontend:${{ github.sha }}
+
+      - name: Deploy Frontend to Cloud Run
+        uses: google-github-actions/deploy-cloudrun@v2
+        with:
+          service: devops-frontend
+          region: ${{ env.GAR_LOCATION }}
+          image: ${{ env.GAR_LOCATION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.REPOSITORY }}/devops-frontend:${{ github.sha }}
+          env_vars: BACKEND_URL=${{ steps.deploy-backend.outputs.url }}
           flags: '--allow-unauthenticated'

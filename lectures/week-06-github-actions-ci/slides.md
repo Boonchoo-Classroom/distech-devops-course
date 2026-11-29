@@ -103,4 +103,4 @@ jobs:
   - `Require a pull request before merging`
   - `Require status checks to pass before merging` (ติ๊กเลือกชื่อ Job `test`)
   - `Require branches to be up to date before merging`
-* ผลลัพธ์: ปุ่ม **Merge pull request** บน GitHub จะเป็นสีเทากดไม่ได้ จนกว่า GitHub Actions จะขึ้นเครื่องหมายถูกสีเขียว ✔
+* ผลลัพธ์: ปุ่ม **Merge pull request** บน GitHub จะเป็นสีเทากดไม่ได้ จนกว่า GitHub Actions จะขึ้นเครื่องหมายถูกสีเขียว [ผ่าน]

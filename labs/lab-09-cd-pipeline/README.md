@@ -1,58 +1,126 @@
-# Lab 09: Continuous Deployment (CD) Pipeline with GitHub Actions & GCP
+# Lab 09: Continuous Deployment (CD) Pipeline with GitHub Actions & GCP (Windows Edition)
 **วิชา 03659331-66 การพัฒนา การผสาน และการส่งมอบซอฟต์แวร์แบบต่อเนื่อง**
 
 ---
 
-## 🎯 วัตถุประสงค์
-1. เข้าใจกระบวนการทำ Continuous Deployment (CD) แบบอัตโนมัติ
-2. เชื่อมต่อ GitHub Actions กับ Google Cloud อย่างปลอดภัยผ่าน Workload Identity Federation (WIF)
-3. เมื่อโค้ดถูก Merge เข้าสู่ Branch `main` ระบบจะทำการ Build และ Deploy ขึ้น Google Cloud Run ทันทีแบบ Zero-Downtime
+## วัตถุประสงค์
+1. เข้าใจกระบวนการทำ Continuous Deployment (CD) แบบอัตโนมัติจาก GitHub สู่ Production
+2. เชื่อมต่อ GitHub Actions กับ Google Cloud อย่างปลอดภัยผ่าน Workload Identity Federation (WIF) โดยไม่ต้องใช้ Long-lived Service Account Key
+3. ตั้งค่า CD Workflow ให้ทำงานเมื่อโค้ดถูก Merge เข้าสู่ Branch `main`
+4. ตรวจสอบการทำ Zero-Downtime Rolling Update บน Google Cloud Run ผ่าน PowerShell และเว็บเบราว์เซอร์
 
 ---
 
-## 📋 ขั้นตอนการปฏิบัติการ
+## ขั้นตอนการปฏิบัติการ
 
-### 1. การตั้งค่า Workload Identity Federation (WIF) บน GCP
-การใช้ WIF ปลอดภัยกว่าการโหลด Service Account JSON Key มาเก็บไว้ใน GitHub Secrets เพราะใช้ Token ชั่วคราว (OpenID Connect: OIDC)
+### 1. การตั้งค่าสิทธิ์บน GCP ผ่าน PowerShell
+เปิด Windows Terminal (PowerShell) แล้วตั้งค่าตัวแปรและสิทธิ์สำหรับ Service Account ที่ GitHub Actions จะใช้เชื่อมต่อ:
 
-```bash
-# 1. สร้าง Service Account สำหรับ GitHub Actions
-gcloud iam service-accounts create github-cd-runner \
+```powershell
+$env:GCP_PROJECT_ID = "<YOUR_GCP_PROJECT_ID>"
+
+# 1. สร้าง Service Account สำหรับ GitHub Actions CD Runner
+gcloud iam service-accounts create github-cd-runner `
   --display-name="GitHub Actions CD Runner"
 
-# 2. ให้สิทธิ์ที่จำเป็นในการ Deploy Cloud Run และเขียน Artifact Registry
-gcloud projects add-iam-policy-binding <YOUR_GCP_PROJECT_ID> \
-  --member="serviceAccount:github-cd-runner@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com" \
+# 2. ผูกสิทธิ์ (IAM Roles) ที่จำเป็นสำหรับการ Deploy
+gcloud projects add-iam-policy-binding $env:GCP_PROJECT_ID `
+  --member="serviceAccount:github-cd-runner@$env:GCP_PROJECT_ID.iam.gserviceaccount.com" `
   --role="roles/run.admin"
 
-gcloud projects add-iam-policy-binding <YOUR_GCP_PROJECT_ID> \
-  --member="serviceAccount:github-cd-runner@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com" \
+gcloud projects add-iam-policy-binding $env:GCP_PROJECT_ID `
+  --member="serviceAccount:github-cd-runner@$env:GCP_PROJECT_ID.iam.gserviceaccount.com" `
   --role="roles/artifactregistry.writer"
 
-gcloud projects add-iam-policy-binding <YOUR_GCP_PROJECT_ID> \
-  --member="serviceAccount:github-cd-runner@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com" \
+gcloud projects add-iam-policy-binding $env:GCP_PROJECT_ID `
+  --member="serviceAccount:github-cd-runner@$env:GCP_PROJECT_ID.iam.gserviceaccount.com" `
   --role="roles/iam.serviceAccountUser"
 ```
 
-*(หมายเหตุ: ในคาบเรียน อาจารย์จะมีสคริปต์ช่วยเซ็ต WIF Pool ให้นิสิตใช้งานได้ทันที)*
-
-### 2. นำค่าไปใส่ใน GitHub Repository Secrets
-ไปที่ **GitHub -> Settings -> Secrets and variables -> Actions** และสร้าง Secrets:
-* `GCP_PROJECT_ID`: รหัส Project บน Google Cloud
-* `WIF_PROVIDER`: ค่า Provider ID ของ Workload Identity
-* `WIF_SERVICE_ACCOUNT`: อีเมลของ Service Account ที่สร้างไว้
-
-### 3. ตรวจสอบไฟล์ `.github/workflows/cd.yml`
-ตรวจสอบและปรับปรุงไฟล์ CD Workflow ตามตัวอย่างในโฟลเดอร์ `sample-app/.github/workflows/cd.yml`
-
-### 4. ทดสอบ End-to-End Pipeline
-1. แก้ไขข้อความใน `src/main.py` เช่น ปรับเวอร์ชันเป็น `"2.0.0"`
-2. Commit และ Push ขึ้น branch `main`
-3. สังเกตการณ์ GitHub Actions แท็บ Actions ดู Job `deploy` ทำงาน
-4. เมื่อเสร็จสิ้น รีเฟรชหน้าเว็บ Cloud Run URL จะพบว่าข้อความและเวอร์ชันอัปเดตเป็นเวอร์ชันใหม่ทันทีโดยระบบไม่ล่ม (Zero-Downtime Rolling Update)
+*(หมายเหตุ: สำหรับค่า Workload Identity Federation Pool อาจารย์จะมีคำสั่งและสคริปต์กลางให้ในห้องบรรยาย)*
 
 ---
 
-## 📝 งานที่ต้องส่ง (Submission)
-1. ส่งลิงก์ GitHub Actions CD Run ที่สำเร็จ
-2. ส่ง Live Cloud Run URL พร้อมระบุเวอร์ชันใหม่ที่เพิ่งถูก deploy ผ่านอัตโนมัติ
+### 2. นำค่า Configuration ไปใส่ใน GitHub Secrets
+1. เปิดเบราว์เซอร์ เข้าไปที่ **GitHub Repository ของตนเอง**
+2. ไปที่ **Settings -> Secrets and variables -> Actions**
+3. คลิกปุ่มสีเขียว **New repository secret** เพื่อเพิ่มค่าต่อไปนี้:
+   * `GCP_PROJECT_ID`: รหัสโปรเจกต์ GCP ของนิสิต (เช่น `devops-course-66xxxx`)
+   * `WIF_PROVIDER`: ค่า Full Resource Name ของ Workload Identity Provider
+   * `WIF_SERVICE_ACCOUNT`: อีเมลของ Service Account (`github-cd-runner@<PROJECT_ID>.iam.gserviceaccount.com`)
+
+---
+
+### 3. ตรวจสอบไฟล์ Workflow `.github/workflows/cd.yml`
+ใน VS Code ตรวจสอบหรือสร้างไฟล์ `.github/workflows/cd.yml`:
+```yaml
+name: Continuous Deployment (CD) to Cloud Run
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  deploy:
+    name: Build, Push, and Deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # จำเป็นสำหรับการขอ OIDC Token จาก GCP
+
+    steps:
+      - name: 1. Checkout Code
+        uses: actions/checkout@v4
+
+      - name: 2. Authenticate to Google Cloud via WIF
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.WIF_PROVIDER }}
+          service_account: ${{ secrets.WIF_SERVICE_ACCOUNT }}
+
+      - name: 3. Set up Google Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: 4. Configure Docker Authentication for Artifact Registry
+        run: |
+          gcloud auth configure-docker asia-southeast1-docker.pkg.dev --quiet
+
+      - name: 5. Build and Push Container Image
+        run: |
+          IMAGE_TAG="asia-southeast1-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/devops-repo/sample-api:${{ github.sha }}"
+          docker build -t "$IMAGE_TAG" .
+          docker push "$IMAGE_TAG"
+          echo "DEPLOY_IMAGE=$IMAGE_TAG" >> $GITHUB_ENV
+
+      - name: 6. Deploy to Google Cloud Run
+        uses: google-github-actions/deploy-cloudrun@v2
+        with:
+          service: sample-api
+          image: ${{ env.DEPLOY_IMAGE }}
+          region: asia-southeast1
+```
+
+---
+
+### 4. ทดสอบ End-to-End Pipeline จากเครื่อง Windows
+1. เปิดไฟล์ `app.py` หรือ `src/main.py` ใน VS Code บน Windows
+2. แก้ไขข้อความใน API เช่น ปรับเวอร์ชันเป็น `"version": "2.0.0-automated-cd"`
+3. เปิด PowerShell แล้ว Commit และ Push การเปลี่ยนแปลง:
+   ```powershell
+   git add .
+   git commit -m "feat: release version 2.0.0 via automated CD"
+   git push origin main
+   ```
+4. เปิดเบราว์เซอร์ไปที่แท็บ **Actions** บน GitHub เพื่อสังเกตการณ์ Job `deploy`
+5. เมื่อขึ้นเครื่องหมายถูกสีเขียว ให้ทดสอบยิง Request จาก PowerShell:
+   ```powershell
+   $SERVICE_URL = (gcloud run services describe sample-api --platform managed --region asia-southeast1 --format 'value(status.url)')
+   Invoke-RestMethod $SERVICE_URL
+   ```
+   * จะพบว่าคำตอบตอบกลับมาเป็นเวอร์ชัน `"2.0.0-automated-cd"` ทันที โดยที่ระบบไม่มี Downtime เลยแม้แต่วินาทีเดียว!
+
+---
+
+## งานที่ต้องส่ง (Submission)
+1. ส่งลิงก์ GitHub Actions CD Run ที่สำเร็จ (สีเขียว [ผ่าน])
+2. ส่ง Live Cloud Run URL พร้อมระบุข้อความ JSON payload ที่ได้รับซึ่งแสดงเวอร์ชันใหม่ล่าสุด

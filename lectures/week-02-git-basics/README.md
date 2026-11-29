@@ -5,7 +5,7 @@
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **อธิบายความแตกต่างเชิงสถาปัตยกรรม** ระหว่าง Centralized VCS (เช่น SVN) และ Distributed VCS (Git) ได้
 2. **เข้าใจโครงสร้างข้อมูลภายในของ Git (Git Internals)**: Blob, Tree, Commit และ Directed Acyclic Graph (DAG)
@@ -15,7 +15,7 @@
 
 ---
 
-## 🏛️ 2. Centralized VCS vs Distributed VCS
+## 2. Centralized VCS vs Distributed VCS
 
 ```text
   Centralized VCS (SVN, Perforce)                 Distributed VCS (Git, Mercurial)
@@ -34,7 +34,7 @@
 
 ---
 
-## 🧩 3. Git Internals: โครงสร้างข้อมูลภายในของ Git
+## 3. Git Internals: โครงสร้างข้อมูลภายในของ Git
 
 หลายคนมองว่า Git เป็นระบบบันทึกความต่าง (Delta-based) แต่แท้จริงแล้ว **Git มองข้อมูลเป็นภาพถ่ายของระบบไฟล์ (Snapshot Stream)** ผ่านโครงสร้างแบบ **Content-Addressable Key-Value Store**:
 
@@ -69,7 +69,7 @@
 
 ---
 
-## 🔄 4. สถาปัตยกรรม 3 ระดับ: The Three States of Git
+## 4. สถาปัตยกรรม 3 ระดับ: The Three States of Git
 
 ก่อนที่การเปลี่ยนแปลงจะกลายเป็นประวัติศาสตร์ถาวรใน Git ข้อมูลจะเคลื่อนที่ผ่าน 3 โซนหลัก:
 
@@ -90,7 +90,7 @@
 
 ---
 
-## 💻 5. คำสั่งปฏิบัติการที่สำคัญ & การถอดรหัสการทำงาน
+## 5. คำสั่งปฏิบัติการที่สำคัญ & การถอดรหัสการทำงาน
 
 ### 5.1 การยกเลิกและแก้ไขข้อผิดพลาด (Undo Operations)
 * **ยกเลิกการแก้ไขใน Working Directory (ไฟล์ที่ยังไม่ได้ `git add`):**
@@ -107,12 +107,12 @@
   ```
 * **ความแตกต่างระหว่าง `reset` และ `revert`:**
   * `git reset --soft <commit>`: เลื่อน HEAD ย้อนหลัง แต่คงโค้ดไว้ใน Staging Area
-  * `git reset --hard <commit>`: ⚠️ **อันตราย!** ลบการเปลี่ยนแปลงทั้งหมดทิ้งกลับไปที่จุดนั้น
+  * `git reset --hard <commit>`: [ข้อควรระวัง] **อันตราย!** ลบการเปลี่ยนแปลงทั้งหมดทิ้งกลับไปที่จุดนั้น
   * `git revert <commit>`: ปลอดภัยที่สุดสำหรับกิ่งที่ Push ขึ้น Remote แล้ว โดยการสร้าง Commit ใหม่ที่ลบล้างผลลัพธ์ของ Commit เก่า
 
 ---
 
-## 🛡️ 6. Best Practices ในการเขียน `.gitignore`
+## 6. Best Practices ในการเขียน `.gitignore`
 
 ไฟล์ที่ไม่ควร Commit เข้า Git เด็ดขาด:
 1. **Secrets & Environment Variables:** `.env`, `*.pem`, `id_rsa`, `service-account-key.json`
@@ -148,7 +148,7 @@ Thumbs.db
 
 ---
 
-## ❓ 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. ทำไม Git ถึงสามารถบอกได้ว่าไฟล์สองไฟล์มีเนื้อหาเหมือนกันทุกประการ แม้ว่าจะตั้งชื่อไฟล์ต่างกันและอยู่คนละโฟลเดอร์?
 2. หากคุณเผลอ Commit ไฟล์ Secret (`api-key.txt`) แล้วทำการลบไฟล์นั้นใน Commit ถัดไป ข้อมูล Secret นั้นปลอดภัยจริงหรือไม่ และเพราะเหตุใด?
 3. อธิบายความแตกต่างของผลลัพธ์ระหว่างคำสั่ง `git diff` ธรรมดา กับ `git diff --staged`

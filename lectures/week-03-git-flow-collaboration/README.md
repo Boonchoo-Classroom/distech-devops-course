@@ -5,7 +5,7 @@
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **เข้าใจกลไกของ Git Branch:** อธิบายได้ว่าแท้จริงแล้ว Branch ใน Git เป็นเพียงตัวชี้ (41-byte pointer) ไม่ใช่การก๊อปปี้ไฟล์
 2. **เปรียบเทียบกลยุทธ์การแตกกิ่ง (Branching Strategies):** ระหว่าง Git Flow, GitHub Flow และ Trunk-based Development พร้อมเลือกใช้ให้เหมาะกับบริบท
@@ -15,7 +15,7 @@
 
 ---
 
-## 🌿 2. Anatomy of a Git Branch (เบื้องหลังกลไกของ Branch)
+## 2. Anatomy of a Git Branch (เบื้องหลังกลไกของ Branch)
 
 ในระบบ VCS ยุคเก่า การแตก Branch คือการก๊อปปี้โฟลเดอร์โปรเจกต์ทั้งหมด (หนักและช้า) 
 แต่ใน Git **Branch เป็นเพียงไฟล์ Text ขนาด 41 bytes** ใน `.git/refs/heads/<branch-name>` ที่เก็บค่า Commit SHA-1 40 ตัวอักษรบวกกับ newline 1 ตัว:
@@ -37,7 +37,7 @@
 
 ---
 
-## 🚦 3. Branching Strategies Comparison (เปรียบเทียบกลยุทธ์การแตกกิ่ง)
+## 3. Branching Strategies Comparison (เปรียบเทียบกลยุทธ์การแตกกิ่ง)
 
 ```text
 1. Git Flow (แบบดั้งเดิม: เหมาะกับซอฟต์แวร์ที่ปล่อยเป็นรอบเวอร์ชัน เช่น Mobile App / Desktop Software)
@@ -56,12 +56,12 @@
 | กลยุทธ์ (Strategy) | วงจรชีวิตของ Branch | ข้อดี | ข้อจำกัด |
 | :--- | :--- | :--- | :--- |
 | **Git Flow** | ยาวนาน (สัปดาห์/เดือน) มีกิ่ง `develop`, `release`, `hotfix` | ควบคุม Release แน่นหนา | เกิด Merge Hell บ่อย, ไม่เอื้อต่อการทำ Continuous Delivery |
-| **GitHub Flow** | สั้น (แตกจาก `main` ➡️ ทำเสร็จเปิด PR ➡️ Merge เข้า `main`) | เรียบง่าย ไม่ซับซ้อน | ต้องมี Automated Tests (CI) ที่เข้มแข็งมาก |
+| **GitHub Flow** | สั้น (แตกจาก `main` -> ทำเสร็จเปิด PR -> Merge เข้า `main`) | เรียบง่าย ไม่ซับซ้อน | ต้องมี Automated Tests (CI) ที่เข้มแข็งมาก |
 | **Trunk-Based Development** | สั้นมาก (ชั่วโมง/วันเดียว) ทุกคน Merge เข้ากิ่งหลักบ่อยๆ | ป้องกัน Merge Conflicts, ส่งมอบคุณค่าได้เร็วที่สุด | ต้องใช้ Feature Flags ควบคุมการเปิดปิดฟีเจอร์ที่ยังไม่เสร็จ |
 
 ---
 
-## 🔀 4. Merge vs Rebase (การรวมกิ่งโค้ด)
+## 4. Merge vs Rebase (การรวมกิ่งโค้ด)
 
 ```text
 สถานการณ์เริ่มต้น:
@@ -79,12 +79,12 @@
 
 2. git rebase main (ย้ายฐานของ feature ไปต่อท้าย main ให้ประวัติเป็นเส้นตรง):
    C1 ─── C2 ─── C5 ─── C3' ─── C4' (feature)
-   • ข้อควรระวัง: ⚠️ ห้าม Rebase กิ่งสาธารณะ (Public/Shared Branch) ที่ผู้อื่นใช้งานร่วมกันเด็ดขาด!
+   • ข้อควรระวัง: [ข้อควรระวัง] ห้าม Rebase กิ่งสาธารณะ (Public/Shared Branch) ที่ผู้อื่นใช้งานร่วมกันเด็ดขาด!
 ```
 
 ---
 
-## 💥 5. การรับมือและแก้ไข Merge Conflicts
+## 5. การรับมือและแก้ไข Merge Conflicts
 
 Merge Conflict จะเกิดขึ้นเมื่อ **สองกิ่งมีการแก้ไข "ไฟล์เดียวกันในบรรทัดเดียวกัน"**:
 
@@ -110,7 +110,7 @@ def get_user_status(user_id):
 
 ---
 
-## ✍️ 6. Conventional Commits มาตรฐานการเขียน Commit Message
+## 6. Conventional Commits มาตรฐานการเขียน Commit Message
 
 การเขียนข้อความ Commit ที่เป็นมาตรฐานช่วยให้สร้าง Changelog อัตโนมัติและอ่านประวัติได้ง่าย:
 
@@ -132,7 +132,7 @@ def get_user_status(user_id):
 
 ---
 
-## ❓ 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. เพราะเหตุใดทีมที่ใช้แนวทาง DevOps สมัยใหม่จึงพยายามหลีกเลี่ยงการมี Long-lived Feature Branches (กิ่งที่เปิดค้างไว้นานนับเดือน)?
 2. หากคุณต้องการรวมโค้ดจากกิ่ง `feature` เข้า `main` โดยอยากให้ Git History เรียงต่อกันเป็นเส้นตรงสวยงาม ควรเลือกใช้คำสั่งใด และมีข้อควรระวังอย่างไร?
 3. ใน GitHub การตั้งค่า "Branch Protection Rules" ให้กับกิ่ง `main` ช่วยลดความเสี่ยงในการส่งมอบซอฟต์แวร์ได้อย่างไรบ้าง?

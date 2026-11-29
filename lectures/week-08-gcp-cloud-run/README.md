@@ -5,7 +5,7 @@
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **เข้าใจแนวคิด Serverless Containers:** เปรียบเทียบข้อดี-ข้อจำกัดระหว่าง Virtual Machines (Compute Engine), Kubernetes (GKE) และ Serverless (Cloud Run)
 2. **เข้าใจสถาปัตยกรรมภายในของ Google Cloud Run:** Revisions, Traffic Splitting, Auto-scaling (Scale to Zero) และ Concurrency
@@ -15,16 +15,16 @@
 
 ---
 
-## ☁️ 2. Serverless Containers Paradigm (ทำไมต้อง Cloud Run?)
+## 2. Serverless Containers Paradigm (ทำไมต้อง Cloud Run?)
 
 ในการรัน Container บน Public Cloud (GCP) เรามี 3 ตัวเลือกหลัก:
 
 ```text
   [ Compute Engine (IaaS) ] ──> ต้องดูแล OS เอง, Patch เอง, สเกลช้า (นาที), จ่ายเงิน 24/7
-            ⬇️
+            ⬇
   [ Google Kubernetes Engine ] ──> ยืดหยุ่นสูงสุด, ควบคุมได้ทุกอย่าง, แต่ต้องบริหาร Cluster ซับซ้อน
-            ⬇️
-  [ Google Cloud Run (Serverless) ] 🌟 จุดสมดุลของ DevOps ยุคใหม่!
+            ⬇
+  [ Google Cloud Run (Serverless) ]  จุดสมดุลของ DevOps ยุคใหม่!
      • ดูแลแค่ Container Image อย่างเดียว (No Infrastructure to manage)
      • สเกลอัตโนมัติจาก 0 ไปถึง 1,000 instances ได้ในเสี้ยววินาที
      • คิดเงินเป็นมิลลิวินาทีตามการใช้งานจริง (ถ้าไม่มีคนเข้าเว็บ = ค่าบริการเป็น 0 บาท)
@@ -33,7 +33,7 @@
 
 ---
 
-## ⚙️ 3. Container Runtime Contract (ข้อกำหนดของ Cloud Run)
+## 3. Container Runtime Contract (ข้อกำหนดของ Cloud Run)
 
 เพื่อให้ Container ของเราสามารถรันบน Cloud Run ได้อย่างราบรื่น แอปพลิเคชันต้องปฏิบัติตามข้อตกลงพื้นฐานดังนี้:
 
@@ -52,7 +52,7 @@
 
 ---
 
-## 🚦 4. Revisions & Traffic Splitting (พลังของการทดสอบบน Cloud)
+## 4. Revisions & Traffic Splitting (พลังของการทดสอบบน Cloud)
 
 ทุกครั้งที่เรา Deploy Container ใหม่ Cloud Run จะสร้าง **Revision** ตัวใหม่ให้อัตโนมัติ โดยไม่ทำลาย Revision เก่า:
 
@@ -75,7 +75,7 @@
 
 ---
 
-## 💻 5. คำสั่งการ Deploy ด้วย `gcloud` CLI
+## 5. คำสั่งการ Deploy ด้วย `gcloud` CLI
 
 ```bash
 # 1. ยืนยันตัวตนและตั้งค่าโปรเจกต์
@@ -97,7 +97,7 @@ gcloud run deploy devops-sample-api \
 
 ---
 
-## ❓ 6. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 6. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. Concurrency ใน Cloud Run (เช่น default คือ 80 requests ต่อ instance) แตกต่างจากการทำงานของ AWS Lambda ที่มี Concurrency เป็น 1 อย่างไร?
 2. อาการ "Cold Start" บน Cloud Run คืออะไร มีสาเหตุมาจากอะไร และเราสามารถตั้งค่าเพื่อบรรเทาปัญหานี้ได้อย่างไร?
 3. ทำไมเราจึงไม่ควรเขียนไฟล์ที่ผู้ใช้อัปโหลด (เช่น ไฟล์รูปภาพโปรไฟล์) ลงในโฟลเดอร์ของ Container บน Cloud Run โดยตรง?
