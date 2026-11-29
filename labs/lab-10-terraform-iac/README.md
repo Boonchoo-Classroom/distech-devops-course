@@ -1,21 +1,48 @@
-# Lab 10: Infrastructure as Code (IaC) with Terraform
+# Lab 10: Infrastructure as Code (IaC) with Terraform (Windows Edition)
 **วิชา 03659331-66 การพัฒนา การผสาน และการส่งมอบซอฟต์แวร์แบบต่อเนื่อง**
 
 ---
 
 ## 🎯 วัตถุประสงค์
-1. เข้าใจหลักการ Declarative Configuration และวงจรชีวิตของ Terraform (`init`, `plan`, `apply`, `destroy`)
-2. เขียนโค้ด Terraform เพื่อ Provision ทรัพยากรบน Google Cloud (Artifact Registry และ Cloud Run)
-3. เข้าใจความสำคัญของ Terraform State File และการจัดการ Environment Variables
+1. ติดตั้งและตั้งค่า Terraform CLI บนระบบปฏิบัติการ Windows
+2. ล็อกอินสร้าง Application Default Credentials (ADC) เพื่อให้ Terraform เชื่อมต่อกับ GCP ได้อย่างถูกต้อง
+3. เข้าใจหลักการ Declarative Configuration และวงจรชีวิตของ Terraform (`init`, `plan`, `apply`, `destroy`) ผ่าน PowerShell
+4. จัดการ Terraform State File และตั้งค่า `.gitignore` เพื่อป้องกันข้อมูลความลับหลุดขึ้น GitHub
 
 ---
 
 ## 📋 ขั้นตอนการปฏิบัติการ
 
-### 1. โครงสร้างไฟล์ Terraform
-สร้างโฟลเดอร์ `terraform/` และสร้างไฟล์ดังนี้:
+### 1. ติดตั้ง Terraform บน Windows และตั้งค่า GCP Credentials
+1. **ติดตั้ง Terraform CLI:**
+   เปิด Windows Terminal (PowerShell) แล้วสั่งผ่าน winget:
+   ```powershell
+   winget install HashiCorp.Terraform
+   ```
+2. ปิดและเปิดหน้าต่าง PowerShell ใหม่ แล้วตรวจสอบเวอร์ชัน:
+   ```powershell
+   terraform version
+   ```
+3. **เตรียมสิทธิ์การเข้าถึง GCP สำหรับ Terraform (สำคัญมาก):**
+   Terraform ต้องการ **Application Default Credentials (ADC)** ในการเรียก GCP APIs:
+   ```powershell
+   gcloud auth application-default login
+   ```
+   * ระบบจะเปิดเบราว์เซอร์ให้นิสิตล็อกอินด้วยบัญชี Google Cloud ของมหาวิทยาลัย และจะบันทึกคีย์ไว้ที่โฟลเดอร์ `%APPDATA%\gcloud\` บน Windows โดยอัตโนมัติ
 
-**ไฟล์ `terraform/main.tf`:**
+---
+
+### 2. โครงสร้างไฟล์ Terraform
+สร้างโฟลเดอร์ `terraform/` และเปิดใน VS Code:
+```powershell
+mkdir terraform
+cd terraform
+code .
+```
+
+สร้างไฟล์ดังต่อไปนี้:
+
+#### ไฟล์ `main.tf`:
 ```hcl
 terraform {
   required_version = ">= 1.5.0"
@@ -36,7 +63,7 @@ provider "google" {
 resource "google_artifact_registry_repository" "devops_repo" {
   location      = var.region
   repository_id = var.repo_name
-  description   = "Docker repository managed by Terraform"
+  description   = "Docker repository managed by Terraform from Windows"
   format        = "DOCKER"
 }
 
@@ -48,7 +75,7 @@ resource "google_cloud_run_v2_service" "app_service" {
 
   template {
     containers {
-      image = "us-docker.pkg.dev/cloudrun/container/hello" # ใช้ starter image ก่อน
+      image = "us-docker.pkg.dev/cloudrun/container/hello" # ใช้ Starter Image ตัวอย่าง
       resources {
         limits = {
           cpu    = "1"
@@ -72,17 +99,18 @@ resource "google_cloud_run_v2_service_iam_member" "public_access" {
   member   = "allUsers"
 }
 
+# 4. Output แสดง URL ที่ได้หลังจากการ Deploy
 output "service_url" {
   description = "The deployed Cloud Run URL"
   value       = google_cloud_run_v2_service.app_service.uri
 }
 ```
 
-**ไฟล์ `terraform/variables.tf`:**
+#### ไฟล์ `variables.tf`:
 ```hcl
 variable "project_id" {
   type        = string
-  description = "GCP Project ID"
+  description = "Google Cloud Project ID"
 }
 
 variable "region" {
@@ -92,37 +120,69 @@ variable "region" {
 
 variable "repo_name" {
   type        = string
-  default     = "terraform-managed-repo"
+  default     = "terraform-repo"
 }
 
 variable "service_name" {
   type        = string
-  default     = "terraform-cloudrun-service"
+  default     = "terraform-app"
 }
 ```
 
-### 2. รันคำสั่ง Terraform Lifecycle
-```bash
-# 1. Initialize เพื่อดาวน์โหลด Google Provider Plugin
-terraform init
-
-# 2. วางแผนและพรีวิวการสร้างทรัพยากร
-terraform plan -var="project_id=<YOUR_GCP_PROJECT_ID>"
-
-# 3. สั่ง Apply เพื่อสร้างทรัพยากรจริงบน GCP
-terraform apply -var="project_id=<YOUR_GCP_PROJECT_ID>" -auto-approve
-
-# 4. ทดสอบเปิด URL ที่แสดงใน output service_url
-```
-
-### 3. การ Clean up ทรัพยากร
-```bash
-# เมื่อเสร็จสิ้นการทดสอบ สามารถสั่งลบทุกอย่างที่ Terraform สร้างขึ้นได้ในคำสั่งเดียว
-terraform destroy -var="project_id=<YOUR_GCP_PROJECT_ID>" -auto-approve
+#### ไฟล์ `.gitignore` (ป้องกัน State File และโฟลเดอร์ Plugin หลุดเข้า Git):
+```text
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.backup
+*.tfvars
 ```
 
 ---
 
+### 3. รันคำสั่ง Terraform Lifecycle ผ่าน PowerShell
+
+#### ขั้นตอนที่ 1: Initialize Project
+ดาวน์โหลด Provider Plugins ที่จำเป็น:
+```powershell
+terraform init
+```
+
+#### ขั้นตอนที่ 2: Plan (พรีวิวแผนการสร้างโครงสร้างพื้นฐาน)
+ส่งค่า Project ID ผ่าน Environment Variable ของ PowerShell:
+```powershell
+$env:TF_VAR_project_id = "<YOUR_GCP_PROJECT_ID>"
+
+terraform plan
+```
+* สังเกตแผนด้านล่างจะระบุ: `Plan: 3 to add, 0 to change, 0 to destroy.`
+
+#### ขั้นตอนที่ 3: Apply (สั่งสร้างทรัพยากรจริงบน GCP)
+```powershell
+terraform apply -auto-approve
+```
+* รอ 1-2 นาที เมื่อสำเร็จจะแสดงผลลัพธ์:
+  ```text
+  Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+  Outputs:
+  service_url = "https://terraform-app-xxxx.asia-southeast1.run.app"
+  ```
+* ทดสอบเปิด URL ผ่าน PowerShell:
+  ```powershell
+  Start-Process (terraform output -raw service_url)
+  ```
+
+---
+
+### 4. การ Clean up ทรัพยากรด้วยคำสั่งเดียว
+เมื่อทำการทดสอบและแคปภาพหน้าจอส่งงานเรียบร้อยแล้ว ให้สั่งทำลายทรัพยากรทั้งหมดเพื่อไม่ให้เสียโควตาคลาวด์:
+```powershell
+terraform destroy -auto-approve
+```
+* ทรัพยากรทั้ง Cloud Run Service, IAM Policy, และ Artifact Registry จะถูกลบทิ้งอย่างหมดจดอัตโนมัติ
+
+---
+
 ## 📝 งานที่ต้องส่ง (Submission)
-1. ส่งไฟล์ `main.tf` ที่เขียนขึ้น
-2. ถ่ายภาพหน้าจอ Terminal แสดงผลลัพธ์ของ `terraform apply` ที่ระบุ `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.`
+1. ส่งไฟล์ `main.tf` และ `variables.tf` ที่เขียนขึ้น
+2. ถ่ายภาพหน้าจอ Windows Terminal (PowerShell) แสดงผลลัพธ์ของ `terraform apply` ที่ระบุ `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.` พร้อมแสดงค่า `service_url`
