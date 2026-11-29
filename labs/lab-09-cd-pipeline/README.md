@@ -17,13 +17,15 @@
 เปิด Windows Terminal (PowerShell) แล้วตั้งค่าตัวแปรและสิทธิ์สำหรับ Service Account ที่ GitHub Actions จะใช้เชื่อมต่อ:
 
 ```powershell
-$env:GCP_PROJECT_ID = "<YOUR_GCP_PROJECT_ID>"
+# 1. กำหนดรหัส Project ID ประจำตัวนิสิต (ที่สร้างไว้ใน Lab 08)
+$env:GCP_PROJECT_ID = "ku-devops-66012345"
+gcloud config set project $env:GCP_PROJECT_ID
 
-# 1. สร้าง Service Account สำหรับ GitHub Actions CD Runner
+# 2. สร้าง Service Account สำหรับ GitHub Actions CD Runner
 gcloud iam service-accounts create github-cd-runner `
   --display-name="GitHub Actions CD Runner"
 
-# 2. ผูกสิทธิ์ (IAM Roles) ที่จำเป็นสำหรับการ Deploy
+# 3. ผูกสิทธิ์ (IAM Roles) ที่จำเป็นสำหรับการ Deploy ในโปรเจกต์ของตนเอง
 gcloud projects add-iam-policy-binding $env:GCP_PROJECT_ID `
   --member="serviceAccount:github-cd-runner@$env:GCP_PROJECT_ID.iam.gserviceaccount.com" `
   --role="roles/run.admin"
