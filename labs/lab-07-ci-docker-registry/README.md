@@ -4,19 +4,20 @@
 ---
 
 ## 🎯 วัตถุประสงค์
-1. เข้าใจบทบาทของ Container Registry ในวงจร CI/CD สำหรับจัดเก็บ Software Artifacts
-2. สร้าง GitHub Actions Workflow เพื่อ Build Docker Image และ Push ขึ้น GitHub Container Registry (GHCR) แบบอัตโนมัติ
-3. ตั้งค่า Version Tagging ตาม Git Branch และ Git Commit SHA
-4. ทดสอบ Pull Image จาก GHCR มารันบนเครื่อง Windows ผ่าน Docker Desktop
+1. เข้าใจบทบาทของ Container Registry ในวงจร CI/CD สำหรับจัดเก็บและกระจาย Software Artifacts
+2. สร้าง GitHub Actions Workflow เพื่อ Build และ Publish Container Images สำหรับระบบ **Multi-Tier (PHP Frontend + Python Backend)** ไปยัง **GitHub Container Registry (GHCR)** พร้อมกันผ่าน Matrix Strategy
+3. กำหนด Version Tagging อัตโนมัติตาม Git Branch (`main`) และ Git Commit SHA
+4. ทดสอบ Pull Images ทั้ง Frontend และ Backend จาก GHCR มารันทำงานร่วมกันบนเครื่อง Windows ผ่าน Docker Compose
 
 ---
 
 ## 📋 ขั้นตอนการปฏิบัติการ
 
-### 1. เขียนไฟล์ Workflow `.github/workflows/docker-publish.yml`
-เปิด VS Code แล้วสร้างไฟล์ `.github/workflows/docker-publish.yml`:
+### 1. เขียนไฟล์ Workflow สำหรับ Publish หลาย Container `.github/workflows/docker-publish.yml`
+
+เปิด VS Code แล้วสร้างไฟล์ `.github/workflows/docker-publish.yml` ในโปรเจกต์:
 ```yaml
-name: Build and Push Docker Image to GHCR
+name: Build and Publish Containers to GHCR
 
 on:
   push:
@@ -25,15 +26,25 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}
 
 jobs:
   build-and-push:
-    name: Build & Publish Container Image
+    name: Build & Push (${{ matrix.service }})
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
+
+    # ใช้ Matrix Strategy เพื่อสร้าง Image ทั้ง Frontend และ Backend ขนานกัน
+    strategy:
+      matrix:
+        include:
+          - service: backend
+            context: ./backend
+            image_name: ${{ github.repository }}-backend
+          - service: frontend
+            context: ./frontend
+            image_name: ${{ github.repository }}-frontend
 
     steps:
       - name: 1. Checkout repository
@@ -53,16 +64,16 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          images: ${{ env.REGISTRY }}/${{ matrix.image_name }}
           tags: |
             type=ref,event=branch
             type=semver,pattern={{version}}
             type=sha,format=short
 
-      - name: 5. Build and push Docker image
+      - name: 5. Build and Push Container Image to GHCR
         uses: docker/build-push-action@v5
         with:
-          context: .
+          context: ${{ matrix.context }}
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
@@ -76,49 +87,87 @@ jobs:
 เปิด PowerShell แล้วรันคำสั่ง:
 ```powershell
 git add .github/workflows/docker-publish.yml
-git commit -m "ci: add automated docker build and push to ghcr"
+git commit -m "ci: publish both backend and frontend images to ghcr via matrix"
 git push origin main
 ```
 
-1. ไปที่แท็บ **Actions** บน GitHub รอจนกระทั่ง Workflow ทำงานเสร็จสมบูรณ์
-2. ไปที่หน้าหลักของ GitHub Profile หรือหน้า Repository ของนิสิต ดูที่แถบขวามือหัวข้อ **Packages** จะพบชื่อแพ็กเกจ Container Image ปรากฏอยู่
+1. ไปที่แท็บ **Actions** บน GitHub รอจนกระทั่ง Workflow ทำงานเสร็จสมบูรณ์ (สังเกตเห็นทั้ง `Build & Push (backend)` และ `Build & Push (frontend)` ขึ้นสถานะสีเขียว)
+2. ไปที่หน้าหลักของ **GitHub Profile หรือ Repository** ของตนเอง ดูที่แถบขวามือหัวข้อ **Packages**  
+   จะพบ Image สองตัวถูกสร้างขึ้นอย่างสวยงาม:
+   * `<repo-name>-backend`
+   * `<repo-name>-frontend`
 
 > [!IMPORTANT]
-> **สำคัญมากสำหรับ Docker Image URL บน GHCR:**  
-> ชื่อ Host และ Username/Repository บน Docker Registry **ต้องเป็นตัวพิมพ์เล็กทั้งหมด (lowercase)** เสมอ เช่น `ghcr.io/boonchoo/devops-lab:main` (แม้ชื่อ GitHub ของนิสิตจะมีตัวพิมพ์ใหญ่ก็ตาม)
+> **ข้อควรจำสำหรับ Docker Image URL บน GHCR:**  
+> ชื่อ Host และ Username บน Docker Registry **ต้องเป็นตัวพิมพ์เล็กทั้งหมด (lowercase)** เช่น:  
+> `ghcr.io/boonchoo/devops-lab-backend:main`  
+> `ghcr.io/boonchoo/devops-lab-frontend:main`
 
 ---
 
-### 3. ทดสอบ Pull Image จาก GHCR มารันบนเครื่อง Windows ผ่าน Docker Desktop
+### 3. ทดสอบ Pull Images จาก GHCR มารันร่วมกันบน Windows
 
-#### กรณีที่ 1: Package เป็นแบบ Public
-หากปรับ Visibility ของ Package บน GitHub เป็น Public แล้ว นิสิตสามารถรันคำสั่งใน PowerShell ได้ทันที:
-```powershell
-# ดึงอิมเมจจาก GHCR ลงเครื่อง Windows
-docker pull ghcr.io/<YOUR_LOWERCASE_USERNAME>/<REPO_NAME>:main
+เพื่อให้เห็นภาพการทำงานจริง เราจะดึงอิมเมจจาก Registry มาสร้างเป็นระบบ Multi-Tier บนเครื่อง Windows:
 
-# รันคอนเทนเนอร์บน Docker Desktop
-docker run -d -p 8080:8080 --name ghcr-tested-api ghcr.io/<YOUR_LOWERCASE_USERNAME>/<REPO_NAME>:main
+#### ขั้นตอนที่ 3.1: สร้างไฟล์ `docker-compose.ghcr.yml`
+สร้างไฟล์สำหรับทดสอบรันอิมเมจจากคลาวด์:
+```yaml
+version: '3.8'
 
-# ทดสอบเรียกดูผลลัพธ์ผ่าน PowerShell
-Invoke-RestMethod http://localhost:8080/
+services:
+  backend:
+    image: ghcr.io/<YOUR_LOWERCASE_USERNAME>/<REPO_NAME>-backend:main
+    container_name: production-tested-backend
+    ports:
+      - "8080:8080"
+    networks:
+      - production-network
+
+  frontend:
+    image: ghcr.io/<YOUR_LOWERCASE_USERNAME>/<REPO_NAME>-frontend:main
+    container_name: production-tested-frontend
+    ports:
+      - "8000:80"
+    environment:
+      - BACKEND_URL=http://backend:8080
+    depends_on:
+      - backend
+    networks:
+      - production-network
+
+networks:
+  production-network:
+    driver: bridge
 ```
 
-#### กรณีที่ 2: Package เป็นแบบ Private (ต้องล็อกอินใน PowerShell ก่อน)
-1. ไปที่ [GitHub Settings -> Developer settings -> Personal access tokens (classic)](https://github.com/settings/tokens)
-2. สร้าง Token ใหม่ โดยติ๊กเลือกสิทธิ์ `read:packages`
-3. ใน Windows PowerShell ล็อกอินเข้า GHCR ด้วยคำสั่ง:
-   ```powershell
-   $env:CR_PAT = "ghp_your_personal_access_token_here"
-   $env:CR_PAT | docker login ghcr.io -u <YOUR_GITHUB_USERNAME> --password-stdin
-   ```
-4. เมื่อขึ้นข้อความ `Login Succeeded` แล้ว จึงรันคำสั่ง `docker pull` ตามปกติ
+#### ขั้นตอนที่ 3.2: ล็อกอินเข้า GHCR (หาก Package เป็น Private)
+ใน Windows PowerShell:
+```powershell
+# ใช้ Personal Access Token (classic) ที่มีสิทธิ์ read:packages
+$env:CR_PAT = "ghp_your_personal_access_token_here"
+$env:CR_PAT | docker login ghcr.io -u <YOUR_GITHUB_USERNAME> --password-stdin
+```
+
+#### ขั้นตอนที่ 3.3: สั่งรันและทดสอบระบบ
+```powershell
+# ดึงและรันอิมเมจจาก GHCR
+docker compose -f docker-compose.ghcr.yml up -d
+
+# ตรวจสอบสถานะว่าคอนเทนเนอร์ทั้งสองตัวกำลังทำงาน
+docker compose -f docker-compose.ghcr.yml ps
+```
+
+* **ทดสอบเปิดเว็บในเบราว์เซอร์:**
+  เปิดไปที่ `http://localhost:8000`  
+  จะเห็นหน้าเว็บ **PHP Frontend** ดึงข้อมูลสถานะจาก **Python Backend** ที่ดึงมาจาก GitHub Container Registry ได้อย่างสมบูรณ์แบบ!
+
+* **คำสั่งหยุดระบบเมื่อทดสอบเสร็จ:**
+  ```powershell
+  docker compose -f docker-compose.ghcr.yml down
+  ```
 
 ---
 
 ## 📝 งานที่ต้องส่ง (Submission)
-1. ส่งลิงก์ Package บน GitHub Container Registry ของตนเอง
-2. ถ่ายภาพหน้าจอ Windows Terminal แสดง:
-   * คำสั่ง `docker pull` ดึงอิมเมจจาก `ghcr.io/...`
-   * คำสั่ง `docker ps`
-   * การเรียก API ผ่าน `Invoke-RestMethod http://localhost:8080/` หรือเปิดบนเว็บเบราว์เซอร์
+1. ส่งลิงก์ Packages บน GitHub Container Registry ของตนเอง (ทั้ง Frontend และ Backend)
+2. ถ่ายภาพหน้าจอเว็บเบราว์เซอร์ `http://localhost:8000` ที่แสดงหน้าเว็บ PHP เชื่อมต่อกับ Backend ที่ดึงมาจาก GHCR ได้สำเร็จ พร้อมภาพหน้าต่าง PowerShell ที่แสดง `docker compose -f docker-compose.ghcr.yml ps`
