@@ -4,10 +4,20 @@
 ---
 
 ## วัตถุประสงค์
-1. ติดตั้งและตั้งค่าการใช้งาน Google Cloud SDK (`gcloud` CLI) บนระบบปฏิบัติการ Windows
-2. สร้าง Google Artifact Registry เพื่อจัดเก็บ Container Images บน Cloud
-3. สั่ง Build และ Deploy Container ขึ้นสู่ Google Cloud Run ผ่าน PowerShell
-4. เข้าใจความแตกต่างของไวยากรณ์ Command-Line บน Windows PowerShell เช่น ตัวแปร `$env:VAR` และการขึ้นบรรทัดใหม่ด้วย Backtick (``` ` ```)
+1. เข้าใจหลักการแยกสภาพแวดล้อมบนคลาวด์แบบรายบุคคล (Cloud Project Isolation) เพื่อป้องกันการชนกันของทรัพยากร
+2. ติดตั้งและตั้งค่า Google Cloud SDK (`gcloud` CLI) บนระบบปฏิบัติการ Windows
+3. ฝึกสร้างและบริหารจัดการ Google Cloud Project ประจำตัวนิสิต พร้อมผูกบัญชีการเรียกเก็บเงิน (Billing Account) ผ่าน Command-Line
+4. เปิดใช้งาน Cloud APIs, สร้าง Google Artifact Registry, และสั่ง Deploy Container ขึ้นสู่ Google Cloud Run
+5. เข้าใจไวยากรณ์ PowerShell สำหรับ Cloud Engineering เช่น ตัวแปรสภาพแวดล้อม `$env:VAR` และการตัดบรรทัดด้วย Backtick (``` ` ```)
+
+---
+
+## ทำความเข้าใจก่อนลงมือปฏิบัติ: ทำไมต้องแยก 1 คน ต่อ 1 GCP Project?
+
+ในสถาปัตยกรรมคลาวด์ระดับองค์กร การนำแอปพลิเคชันหรือทีมงานหลายทีมมาแชร์ GCP Project เดียวกันโดยไม่วางแผน จะก่อให้เกิดปัญหาตามมามากมาย:
+1. **การตั้งชื่อทรัพยากรชนกัน (Resource Name Collision):** ทรัพยากรอย่าง Container Registry และ Cloud Run Service จะมีชื่อซ้ำกันภายใน Project เดียวไม่ได้ หากนิสิตหลายคนสั่ง deploy ชื่อเดียวกัน โค้ดจะถูกเขียนทับ (Overwrite) ทันที
+2. **ขอบเขตความปลอดภัยและสิทธิ์ (IAM Boundaries):** การแยก Project ชัดเจนช่วยให้นิสิตมีสิทธิ์ระดับ Owner ในพื้นที่ของตนเองได้อย่างปลอดภัย โดยไม่มีความเสี่ยงที่เพื่อนร่วมชั้นจะเผลอไปแก้ไขหรือลบทรัพยากรของผู้อื่น
+3. **การควบคุมโควตาและงบประมาณ (Quotas & Cost Tracking):** แต่ละโปรเจกต์จะมีขีดจำกัดจำนวนการบิลด์ (Build Quota) และสามารถตรวจสอบค่าใช้จ่ายคลาวด์แยกเป็นรายบุคคลได้อย่างโปร่งใส
 
 ---
 
@@ -15,45 +25,83 @@
 
 ### 1. ติดตั้งและล็อกอิน Google Cloud SDK บน Windows
 1. **ติดตั้ง Google Cloud CLI บน Windows:**
-   เปิด PowerShell แล้วสั่งผ่าน winget:
+   เปิด Windows Terminal (PowerShell) แล้วสั่งติดตั้งผ่าน winget:
    ```powershell
    winget install Google.CloudSDK
    ```
    *(หรือดาวน์โหลดตัวติดตั้ง Google Cloud SDK Installer สำหรับ Windows จาก [https://cloud.google.com/sdk/docs/install-windows](https://cloud.google.com/sdk/docs/install-windows))*
-2. ปิดและเปิด Windows Terminal (PowerShell) ใหม่เพื่อให้ระบบโหลด PATH
-3. **ล็อกอินและตั้งค่าโปรเจกต์:**
+2. ปิดและเปิด Windows Terminal (PowerShell) ใหม่เพื่อให้ระบบโหลด Environment PATH
+3. **ล็อกอินเข้าสู่ระบบ Google Cloud:**
    ```powershell
-   # ล็อกอินผ่านหน้าต่างเบราว์เซอร์
    gcloud auth login
-
-   # กำหนด Project ID ที่ได้รับแจกในชั้นเรียน
-   $env:GCP_PROJECT_ID = "<YOUR_GCP_PROJECT_ID>"
-   gcloud config set project $env:GCP_PROJECT_ID
-
-   # ตั้งค่า Default Region เป็นสิงคโปร์ (asia-southeast1 ใกล้ไทย ค่า Latency ต่ำสุด)
-   gcloud config set run/region asia-southeast1
    ```
+   * ระบบจะเปิดหน้าต่างเบราว์เซอร์ ให้นิสิตเลือกล็อกอินด้วยบัญชีอีเมลมหาวิทยาลัยเกษตรศาสตร์ (`@ku.th`) หรือบัญชีที่ใช้รับสิทธิ์การเรียน
 
 ---
 
-### 2. เปิดใช้งาน Google Cloud APIs ที่จำเป็น
-> [!IMPORTANT]
-> **เคล็ดลับไวยากรณ์ PowerShell บน Windows:**
-> * ใน Linux/macOS จะใช้เครื่องหมาย Backslash (`\`) สำหรับตัดบรรทัดคำสั่งที่ยาว
-> * แต่ใน **Windows PowerShell** จะต้องใช้เครื่องหมาย **Backtick (``` ` ```)** ซึ่งอยู่ที่ปุ่มแป้นพิมพ์มุมซ้ายบนใต้ปุ่ม `Esc`
+### 2. สร้าง GCP Project ประจำตัวนิสิต (Dedicated Project Setup)
 
-รันคำสั่งเปิด Service APIs:
+> [!IMPORTANT]
+> **กฎการตั้งชื่อ GCP Project ID:**
+> * Project ID จะต้องไม่ซ้ำกับใครในโลก (Globally Unique)
+> * ความยาวระหว่าง 6 ถึง 30 ตัวอักษร
+> * ใช้ได้เฉพาะตัวอักษรภาษาอังกฤษพิมพ์เล็ก ตัวเลข และเครื่องหมายขีดกลาง (`-`) เท่านั้น
+
+กำหนดรูปแบบการตั้งชื่อสำหรับรายวิชานี้: `ku-devops-<รหัสนิสิต>` (เช่น `ku-devops-66012345` หรือหากซ้ำให้เติมตัวเลขต่อท้าย เช่น `ku-devops-66012345-dev`):
+
+```powershell
+# 1. กำหนด Project ID ประจำตัวนิสิตในตัวแปร PowerShell
+$env:GCP_PROJECT_ID = "ku-devops-66012345"
+
+# 2. สั่งสร้าง Project ใหม่บน Google Cloud
+gcloud projects create $env:GCP_PROJECT_ID --name="DevOps Lab 66012345"
+
+# 3. กำหนดให้โปรเจกต์นี้เป็นโปรเจกต์ปัจจุบันที่ใช้งานอยู่
+gcloud config set project $env:GCP_PROJECT_ID
+
+# 4. ตั้งค่า Default Region เป็นสิงคโปร์ (asia-southeast1 ใกล้ไทย ค่า Latency ต่ำสุด)
+gcloud config set run/region asia-southeast1
+```
+
+---
+
+### 3. ตรวจสอบและผูกบัญชีการเรียกเก็บเงิน (Billing Account)
+ก่อนที่ Google Cloud จะอนุญาตให้สร้างทรัพยากรคอมพิวติ้งได้ โปรเจกต์จำเป็นต้องผูกกับ Billing Account ที่มีเครดิต (เช่น สิทธิ์ทดลองใช้ฟรี Google Cloud Free Trial หรือ Education Credits ที่ได้รับในวิชา):
+
+1. **สืบค้นรหัส Billing Account ที่ตนเองมีสิทธิ์เข้าถึง:**
+   ```powershell
+   gcloud billing accounts list
+   ```
+   * สังเกตคอลัมน์ `ACCOUNT_ID` (เช่น `01ABCD-234EFG-567890`)
+
+2. **สั่งผูก Billing Account เข้ากับโปรเจกต์ประจำตัว:**
+   ```powershell
+   $env:BILLING_ID = "<YOUR_ACCOUNT_ID_FROM_LIST>"
+   gcloud billing projects link $env:GCP_PROJECT_ID --billing-account $env:BILLING_ID
+   ```
+   * ตรวจสอบว่าระบบขึ้นข้อความยืนยันการผูกบัญชีสำเร็จ
+
+---
+
+### 4. เปิดใช้งาน Google Cloud APIs ประจำโปรเจกต์
+เนื่องจากเป็นโปรเจกต์ใหม่ นิสิตต้องเปิดใช้งาน Service APIs ที่จำเป็นสำหรับการทำ Container Deployment:
+
+> [!TIP]
+> บน Windows PowerShell ใช้เครื่องหมาย Backtick (``` ` ```) ที่อยู่มุมซ้ายบนของแป้นพิมพ์สำหรับขึ้นบรรทัดใหม่
+
 ```powershell
 gcloud services enable `
   run.googleapis.com `
   artifactregistry.googleapis.com `
   cloudbuild.googleapis.com
 ```
+* รอประมาณ 30-60 วินาทีจนระบบประมวลผลเสร็จสิ้น
 
 ---
 
-### 3. สร้าง Artifact Registry Repository บน GCP
-สร้าง Docker Repository สำหรับจัดเก็บ Container Image บน Google Cloud:
+### 5. สร้าง Artifact Registry Repository ประจำโปรเจกต์
+สร้าง Docker Repository สำหรับจัดเก็บ Container Image บน Google Cloud ในภูมิภาคเอเชียตะวันออกเฉียงใต้ (สิงคโปร์):
+
 ```powershell
 gcloud artifacts repositories create devops-repo `
   --repository-format=docker `
@@ -63,22 +111,25 @@ gcloud artifacts repositories create devops-repo `
 
 ---
 
-### 4. Build และ Push Image ขึ้น Artifact Registry
-เราจะใช้ **Google Cloud Build** ซึ่งทำหน้าที่เป็น Serverless Builder บน Cloud ช่วยให้เครื่อง Windows ของเราไม่ต้องเปลือง CPU ในการคอมไพล์:
+### 6. Build และ Push Image ผ่าน Google Cloud Build
+เราจะใช้ **Google Cloud Build** ทำหน้าที่คอมไพล์โค้ดบน Cloud Runner โดยตรง โดยใช้ซอร์สโค้ด Backend API จาก `sample-app/backend/`:
 
 ```powershell
-# 1. กำหนดชื่อเต็มของ Container Image ในตัวแปรสภาพแวดล้อมของ PowerShell
+# นำทางไปยังโฟลเดอร์ backend ของ sample-app
+cd sample-app/backend
+
+# กำหนด Tag ของอิมเมจให้ตรงกับ Artifact Registry ในโปรเจกต์ของตนเอง
 $env:IMAGE_URL = "asia-southeast1-docker.pkg.dev/$env:GCP_PROJECT_ID/devops-repo/sample-api:v1"
 
-# 2. สั่งส่ง Source Code จากเครื่อง Windows ขึ้นไป Build บน Cloud
+# สั่งส่งโค้ดขึ้นไป Build บน Google Cloud
 gcloud builds submit --tag $env:IMAGE_URL .
 ```
-* รอจนกระทั่ง Cloud Build แสดงสถานะ `SUCCESS`
+* สังเกตหน้าจอจะแสดงสถานะการดาวน์โหลด base image, ติดตั้ง requirements, และปิดท้ายด้วย `SUCCESS`
 
 ---
 
-### 5. Deploy Image ขึ้นสู่ Google Cloud Run
-สั่ง Deploy อิมเมจที่อยู่บน Artifact Registry ให้กลายเป็น Web Service บน Cloud Run:
+### 7. Deploy Container Image ขึ้นสู่ Google Cloud Run
+สั่ง Deploy Image ให้กลายเป็น Serverless Web Service บน Cloud Run ที่พร้อมรับทราฟฟิกจริงจากอินเทอร์เน็ต:
 
 ```powershell
 gcloud run deploy sample-api `
@@ -88,26 +139,40 @@ gcloud run deploy sample-api `
   --allow-unauthenticated `
   --port 8080
 ```
-
-เมื่อคำสั่งทำงานเสร็จ จะได้รับ **Service URL** (เช่น `https://sample-api-xxxx.asia-southeast1.run.app`)
+* เมื่อคำสั่งทำงานเสร็จ จะได้รับ **Service URL** ที่มี HTTPS เปิดใช้งานให้อัตโนมัติ (เช่น `https://sample-api-xxxx.asia-southeast1.run.app`)
 
 ---
 
-### 6. ทดสอบเรียกใช้งาน Service บน Cloud
-ทดสอบผ่าน PowerShell หรือเปิดในเบราว์เซอร์ของ Windows:
+### 8. ทดสอบเรียกใช้งาน Service บน Cloud ผ่าน PowerShell
 ```powershell
 # ดึง Service URL มาเก็บในตัวแปรอัตโนมัติ
 $SERVICE_URL = (gcloud run services describe sample-api --platform managed --region asia-southeast1 --format 'value(status.url)')
 
-# ทดสอบยิง Request ด้วย PowerShell
-Invoke-RestMethod $SERVICE_URL
+# 1. ทดสอบยิง Request ผ่าน PowerShell
+Invoke-RestMethod "$SERVICE_URL/healthz"
 
-# หรือสั่งให้เปิดเบราว์เซอร์อัตโนมัติ
-Start-Process $SERVICE_URL
+# 2. ทดสอบเรียก endpoint ทักทาย
+Invoke-RestMethod "$SERVICE_URL/api/v1/hello/Kasetsart"
+
+# 3. เปิดหน้าเอกสาร API Docs (Swagger UI) บนเว็บเบราว์เซอร์
+Start-Process "$SERVICE_URL/docs"
 ```
 
 ---
 
+### 9. การตรวจสอบและจัดการทรัพยากร (Resource Observability & Clean-up)
+* ตรวจสอบ Service ทั้งหมดที่กำลังรันอยู่ในโปรเจกต์:
+  ```powershell
+  gcloud run services list
+  ```
+* เมื่อสิ้นสุดการเรียนหรือทำแล็บเสร็จสิ้น หากต้องการหยุดการทำงานชั่วคราวเพื่อประหยัดโควตา สามารถลบ Service ได้ด้วยคำสั่ง:
+  ```powershell
+  gcloud run services delete sample-api --region asia-southeast1 --quiet
+  ```
+
+---
+
 ## งานที่ต้องส่ง (Submission)
-1. ส่งลิงก์ Live Service URL บน Cloud Run ที่เปิดเข้าใช้งานได้จริงผ่านอินเทอร์เน็ต
-2. ถ่ายภาพหน้าจอ Google Cloud Console หน้า Cloud Run แสดงสถานะสีเขียว (Ready) และหน้ารายละเอียดของ Service
+1. ระบุรหัส Google Cloud Project ID ประจำตัวของนิสิต (`$env:GCP_PROJECT_ID`)
+2. ส่งลิงก์ Live Service URL บน Cloud Run ที่เปิดเข้าใช้งาน Swagger Docs (`/docs`) ได้จริงผ่านอินเทอร์เน็ต
+3. ถ่ายภาพหน้าจอ Google Cloud Console หน้า Cloud Run ของโปรเจกต์ตนเอง แสดงสถานะสีเขียว (Ready) และหน้ารายละเอียดของ Service

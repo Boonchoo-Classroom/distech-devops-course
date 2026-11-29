@@ -151,7 +151,8 @@ terraform init
 #### ขั้นตอนที่ 2: Plan (พรีวิวแผนการสร้างโครงสร้างพื้นฐาน)
 ส่งค่า Project ID ผ่าน Environment Variable ของ PowerShell:
 ```powershell
-$env:TF_VAR_project_id = "<YOUR_GCP_PROJECT_ID>"
+# ส่งค่า Project ID ประจำตัวนิสิต (ที่สร้างไว้ใน Lab 08)
+$env:TF_VAR_project_id = "ku-devops-66012345"
 
 terraform plan
 ```
