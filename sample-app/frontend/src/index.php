@@ -78,7 +78,7 @@ if (!empty($student_name)) {
                 <div>
                     <div class="flex items-center justify-between mb-4">
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
-                            🌐 Web Frontend Tier
+                             Web Frontend Tier
                         </span>
                         <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600">
                             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Online
@@ -98,7 +98,7 @@ if (!empty($student_name)) {
                 <div>
                     <div class="flex items-center justify-between mb-4">
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
-                            ⚙️ REST API Backend Tier
+                             REST API Backend Tier
                         </span>
                         <?php if ($backend_online): ?>
                             <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600">
@@ -120,7 +120,7 @@ if (!empty($student_name)) {
                         <p>Backend Version: <span class="font-mono text-slate-700"><?= htmlspecialchars($backend_data['version'] ?? 'unknown') ?></span></p>
                         <p>Backend Container ID: <code class="bg-slate-100 px-2 py-0.5 rounded text-blue-700"><?= htmlspecialchars($backend_data['container_id'] ?? 'unknown') ?></code></p>
                     <?php else: ?>
-                        <p class="text-rose-600 font-semibold">⚠️ ไม่สามารถติดต่อ Backend API ได้</p>
+                        <p class="text-rose-600 font-semibold">[ข้อควรระวัง] ไม่สามารถติดต่อ Backend API ได้</p>
                         <p class="text-slate-400">Error: <?= htmlspecialchars($error_message) ?></p>
                         <p class="text-amber-600">คำแนะนำ: ตรวจสอบว่าสั่ง <code class="bg-amber-50 px-1 py-0.5 rounded">docker compose up</code> ครบทั้ง 2 service หรือไม่</p>
                     <?php endif; ?>
@@ -131,7 +131,7 @@ if (!empty($student_name)) {
 
         <!-- Interactive Testing Section -->
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-            <h3 class="text-lg font-bold text-slate-900 mb-2">🧪 ทดสอบการเชื่อมต่อข้าม Service (Service-to-Service Communication)</h3>
+            <h3 class="text-lg font-bold text-slate-900 mb-2"> ทดสอบการเชื่อมต่อข้าม Service (Service-to-Service Communication)</h3>
             <p class="text-sm text-slate-600 mb-6">พิมพ์ชื่อนิสิตเพื่อส่งคำขอจากหน้าเว็บ PHP ไปยัง Python Backend API ผ่าน Docker Network:</p>
 
             <form method="GET" action="" class="flex flex-col sm:flex-row gap-3">
@@ -164,7 +164,7 @@ if (!empty($student_name)) {
                 </div>
             <?php elseif (!empty($student_name) && !$backend_online): ?>
                 <div class="mt-6 p-4 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-sm">
-                    ❌ การเรียก API ล้มเหลว เนื่องจากไม่สามารถติดต่อ Backend Container ได้
+                    [ไม่ผ่าน] การเรียก API ล้มเหลว เนื่องจากไม่สามารถติดต่อ Backend Container ได้
                 </div>
             <?php endif; ?>
         </div>

@@ -3,7 +3,7 @@
 
 ---
 
-## 🎯 วัตถุประสงค์
+## วัตถุประสงค์
 1. ติดตั้งและปรับแต่งสภาพแวดล้อมการทำงานสำหรับวิชา DevOps บนระบบปฏิบัติการ Windows 10/11
 2. ติดตั้ง Windows Terminal, PowerShell, Git for Windows, และ Docker Desktop ร่วมกับ WSL 2 Backend
 3. จัดการปัญหาเฉพาะทางของ Windows เช่น Line Endings (CRLF vs LF) และ Execution Policy
@@ -11,7 +11,7 @@
 
 ---
 
-## 💻 ภาพรวมสภาพแวดล้อมการเรียนบน Windows
+## ภาพรวมสภาพแวดล้อมการเรียนบน Windows
 
 ในรายวิชานี้ นิสิตจะใช้ **Windows 10 หรือ Windows 11 (64-bit)** เป็นระบบปฏิบัติการหลัก โดยมีสถาปัตยกรรมการทำงานดังนี้:
 * **Host OS (Windows):** รัน Visual Studio Code, Git, และเป็นจุดควบคุมหลัก
@@ -21,7 +21,7 @@
 
 ---
 
-## 📋 เครื่องมือที่ต้องติดตั้งใน Lab นี้
+## เครื่องมือที่ต้องติดตั้งใน Lab นี้
 
 ### 0. ติดตั้ง Windows Terminal & ปรับแต่ง PowerShell
 Windows Terminal ช่วยให้นิสิตใช้งาน Command Line ได้อย่างสะดวก มีแท็บ รองรับ Unicode และฟอนต์ภาษาไทยได้ดี
@@ -114,7 +114,7 @@ Windows Terminal ช่วยให้นิสิตใช้งาน Command 
 
 #### ขั้นตอนที่ 4.1: ตรวจสอบและเปิดใช้งาน CPU Virtualization
 1. กด `Ctrl + Shift + Esc` เพื่อเปิด **Task Manager**
-2. เลือกแท็บ **Performance** ➡️ คลิกเลือก **CPU**
+2. เลือกแท็บ **Performance** -> คลิกเลือก **CPU**
 3. ดูมุมขวาล่าง หัวข้อ **Virtualization:** ต้องขึ้นสถานะเป็น **Enabled**
    *(หากขึ้น Disabled ให้นิสิต Restart เครื่องแล้วเข้าไปเปิด Intel VT-x หรือ AMD SVM ในหน้า BIOS/UEFI)*
 
@@ -164,7 +164,7 @@ docker run --rm hello-world
 
 ---
 
-## 📝 งานที่ต้องส่ง (Submission)
+## งานที่ต้องส่ง (Submission)
 ถ่ายภาพหน้าจอ Windows Terminal (PowerShell) แสดงผลลัพธ์ของ 3 คำสั่งต่อไปนี้อย่างครบถ้วน:
 1. `git --version` และ `git config --get core.autocrlf`
 2. `ssh -T git@github.com`

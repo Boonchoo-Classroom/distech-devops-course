@@ -5,7 +5,7 @@
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **เข้าใจความจำเป็นของ Container Orchestration:** ทำไม Docker Standalone / Compose ถึงไม่เพียงพอสำหรับระบบขนาดใหญ่
 2. **เข้าใจสถาปัตยกรรมของ Kubernetes:** แยกแยะหน้าที่ระหว่าง Control Plane (API Server, etcd, Scheduler, Controller Manager) และ Worker Nodes (kubelet, kube-proxy, containerd)
@@ -15,7 +15,7 @@
 
 ---
 
-## ☸️ 2. ทำไมต้องใช้ Kubernetes (K8s)?
+## 2. ทำไมต้องใช้ Kubernetes (K8s)?
 
 เมื่อระบบเติบโตจาก 1-2 Containers กลายเป็นหลายร้อย Containers บนเซิร์ฟเวอร์หลายสิบเครื่อง มนุษย์ไม่สามารถเข้าไปเฝ้าได้ตลอด 24 ชั่วโมง:
 
@@ -29,7 +29,7 @@
 
 ---
 
-## 🏛️ 3. สถาปัตยกรรมของ Kubernetes (K8s Architecture)
+## 3. สถาปัตยกรรมของ Kubernetes (K8s Architecture)
 
 ```text
   +─────────────────────────────────────────────────────────────────────────────+
@@ -58,7 +58,7 @@
 
 ---
 
-## 🧱 4. ลำดับชั้นของ Kubernetes Objects
+## 4. ลำดับชั้นของ Kubernetes Objects
 
 ```text
    Deployment (ดูแลการ Rollout, Rollback และกำหนดจำนวน Replicas: 3)
@@ -84,7 +84,7 @@
 
 ---
 
-## 💻 5. ตัวอย่าง Kubernetes Manifests (`deployment-and-service.yaml`)
+## 5. ตัวอย่าง Kubernetes Manifests (`deployment-and-service.yaml`)
 
 ```yaml
 # 1. นิยาม Deployment
@@ -140,7 +140,7 @@ spec:
 
 ---
 
-## 🛠️ 6. คำสั่ง `kubectl` ที่จำเป็นในชีวิตจริง
+## 6. คำสั่ง `kubectl` ที่จำเป็นในชีวิตจริง
 
 ```bash
 # ดูรายการ Pods และสถานะ
@@ -159,7 +159,7 @@ kubectl logs -f -l app=fastapi-app --tail=50
 
 ---
 
-## ❓ 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. เพราะเหตุใดเราจึงไม่ควรสร้าง `Pod` ตรงๆ แต่ควรสร้างผ่าน `Deployment` เสมอในระบบ Production?
 2. หากเราสั่ง `kubectl delete pod <pod-name>` ไป 1 ตัว ทำไมไม่กี่วินาทีต่อมาจึงมี Pod ใหม่ถูกสร้างขึ้นมาแทนที่ทันที? (อธิบายผ่านกลไก Desired State)
 3. ความแตกต่างระหว่าง `Liveness Probe` และ `Readiness Probe` ใน Kubernetes คืออะไร?

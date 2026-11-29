@@ -3,7 +3,7 @@
 
 ---
 
-## 🎯 วัตถุประสงค์
+## วัตถุประสงค์
 1. เข้าใจหลักการเขียน Structured Logging (JSON Logs) สำหรับ Containerized Apps แทนการพิมพ์ข้อความธรรมดา
 2. ทดสอบรันและสังเกตการณ์ Log Streams ภายในเครื่อง Windows และบน Google Cloud Logging
 3. สืบค้นและกรองข้อมูล Log ด้วย Google Cloud Logs Explorer (LogQL / Cloud Logging Query Language)
@@ -11,7 +11,7 @@
 
 ---
 
-## 📋 ขั้นตอนการปฏิบัติการ
+## ขั้นตอนการปฏิบัติการ
 
 ### 1. การเขียน Structured Logging ใน Python บน Windows
 สร้างโฟลเดอร์สำหรับทำแล็บและทดสอบบน PowerShell:
@@ -75,7 +75,7 @@ python logger_demo.py
 ### 2. สืบค้น Log บน Google Cloud Logs Explorer
 เมื่อเรา Deploy Service ขึ้นสู่ Google Cloud Run (จาก Lab 08 หรือ Lab 09):
 
-1. เปิดเว็บเบราว์เซอร์ไปที่ **Google Cloud Console ➡️ Navigation menu ➡️ Logging ➡️ Logs Explorer**
+1. เปิดเว็บเบราว์เซอร์ไปที่ **Google Cloud Console -> Navigation menu -> Logging -> Logs Explorer**
 2. เลือก Resource Scope: ให้เลือกโปรเจกต์ของตนเอง
 3. ในช่อง **Query Box** ทดลองเขียนเงื่อนไขสืบค้น:
    ```text
@@ -108,7 +108,7 @@ python logger_demo.py
 
 ---
 
-## 📝 งานที่ต้องส่ง (Submission)
+## งานที่ต้องส่ง (Submission)
 ถ่ายภาพหน้าจอแสดง:
 1. ผลลัพธ์การรัน `python logger_demo.py` ใน Windows Terminal ที่แสดง Log เป็นรูปแบบ JSON พร้อมฟิลด์ `severity`, `message`, และ `stack_trace`
 2. หน้าจอ Google Cloud Logs Explorer ที่แสดง Error Log ที่เกิดจากการยิง Request จากเครื่อง Windows

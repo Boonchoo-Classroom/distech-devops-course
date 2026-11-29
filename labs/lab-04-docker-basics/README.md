@@ -3,7 +3,7 @@
 
 ---
 
-## 🎯 วัตถุประสงค์
+## วัตถุประสงค์
 1. เข้าใจโครงสร้างและการทำงานของ Container บนระบบปฏิบัติการ Windows ผ่าน Docker Desktop (WSL 2 Backend)
 2. เขียน `Dockerfile` เพื่อบรรจุ Web API (FastAPI) ลงใน Linux Container Image ได้อย่างถูกต้อง
 3. สั่ง Build, Run, จัดการ Port Forwarding, ดู Logs, และทดสอบเรียก API ผ่าน PowerShell
@@ -11,7 +11,7 @@
 
 ---
 
-## 📋 ขั้นตอนการปฏิบัติการ
+## ขั้นตอนการปฏิบัติการ
 
 > [!IMPORTANT]
 > **ข้อควรระวังสำคัญสำหรับผู้ใช้ Windows:**
@@ -171,7 +171,7 @@ docker rm my-running-api
 
 ---
 
-## 💡 เคล็ดลับเพิ่มเติมสำหรับผู้ใช้ Windows: Live Code Reloading ด้วย Volume Mounting
+## เคล็ดลับเพิ่มเติมสำหรับผู้ใช้ Windows: Live Code Reloading ด้วย Volume Mounting
 หากต้องการแก้ไขโค้ด `app.py` บน Windows แล้วให้ผลลัพธ์ในคอนเทนเนอร์เปลี่ยนทันทีโดยไม่ต้อง Build Image ใหม่ทุกครั้ง:
 ```powershell
 docker run -d -p 8080:8080 -v ${PWD}:/app --name my-dev-api my-first-api:v1 uvicorn app:app --host 0.0.0.0 --port 8080 --reload
@@ -180,7 +180,7 @@ docker run -d -p 8080:8080 -v ${PWD}:/app --name my-dev-api my-first-api:v1 uvic
 
 ---
 
-## 📝 งานที่ต้องส่ง (Submission)
+## งานที่ต้องส่ง (Submission)
 1. ส่งไฟล์ `Dockerfile` ที่เขียนขึ้น
 2. ถ่ายภาพหน้าจอ Windows Terminal (PowerShell) แสดงผลลัพธ์ของคำสั่ง:
    * `docker ps` (แสดงคอนเทนเนอร์กำลังรัน)

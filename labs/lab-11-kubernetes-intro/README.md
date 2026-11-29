@@ -3,7 +3,7 @@
 
 ---
 
-## 🎯 วัตถุประสงค์
+## วัตถุประสงค์
 1. เข้าใจโครงสร้างและองค์ประกอบหลักของ Kubernetes (Node, Pod, Deployment, Service)
 2. เปิดใช้งานและรัน Single-node Kubernetes Cluster บน Windows ผ่าน Docker Desktop (หรือ Minikube)
 3. เขียนไฟล์ Kubernetes Manifests (`deployment.yaml` และ `service.yaml`)
@@ -11,7 +11,7 @@
 
 ---
 
-## 📋 ขั้นตอนการปฏิบัติการ
+## ขั้นตอนการปฏิบัติการ
 
 ### 1. เปิดใช้งาน Kubernetes บน Windows
 
@@ -145,7 +145,7 @@ kubectl get pods -w
 
 ---
 
-## 📝 งานที่ต้องส่ง (Submission)
+## งานที่ต้องส่ง (Submission)
 ถ่ายภาพหน้าจอ Windows Terminal (PowerShell) แสดงผลลัพธ์:
 1. `kubectl get pods` ที่แสดง Pods ทั้งหมด 4 ตัวมีสถานะ `Running`
 2. `kubectl get svc` ที่แสดง `devops-app-service`

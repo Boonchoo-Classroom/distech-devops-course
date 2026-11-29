@@ -3,7 +3,7 @@
 
 ---
 
-## 🎯 วัตถุประสงค์
+## วัตถุประสงค์
 1. เข้าใจหลักการของ Time-Series Metrics และกลไก Pull-based Scraping ของ Prometheus
 2. รันระบบมอนิเตอร์ระดับองค์กร (Prometheus + Grafana) ผ่าน Docker Compose บน Docker Desktop สำหรับ Windows
 3. เชื่อมต่อ Data Source และเขียน PromQL เพื่อดึงข้อมูล Metrics ของระบบ
@@ -11,7 +11,7 @@
 
 ---
 
-## 📋 ขั้นตอนการปฏิบัติการ
+## ขั้นตอนการปฏิบัติการ
 
 ### 1. โครงสร้างโฟลเดอร์และไฟล์คอนฟิก
 เปิด Windows Terminal (PowerShell) สร้างโฟลเดอร์แล็บ:
@@ -92,7 +92,7 @@ docker compose -f docker-compose.monitoring.yml ps
    ```text
    http://localhost:9090
    ```
-2. ไปที่เมนู **Status ➡️ Targets**
+2. ไปที่เมนู **Status -> Targets**
 3. ตรวจสอบว่า target `prometheus` แสดงสถานะเป็น **UP (สีเขียว)**
 4. ทดสอบพิมพ์คำสั่ง Expression ในหน้า Graph:
    ```text
@@ -109,8 +109,8 @@ docker compose -f docker-compose.monitoring.yml ps
    ```
 2. ล็อกอินด้วย Username: `admin` และ Password: `admin` (ระบบจะให้ตั้งรหัสผ่านใหม่ ให้กด Skip หรือตั้งรหัสตามต้องการ)
 3. **เชื่อมต่อ Prometheus Data Source:**
-   * ไปที่แถบเมนูซ้ายมือ เลือก **Connections ➡️ Data sources**
-   * คลิกปุ่ม **Add data source** ➡️ เลือก **Prometheus**
+   * ไปที่แถบเมนูซ้ายมือ เลือก **Connections -> Data sources**
+   * คลิกปุ่ม **Add data source** -> เลือก **Prometheus**
    * ในช่อง Prometheus server URL ให้ใส่ชื่อ Service ภายใน Docker Network:
      ```text
      http://prometheus:9090
@@ -118,8 +118,8 @@ docker compose -f docker-compose.monitoring.yml ps
    * เลื่อนลงล่างสุด คลิกปุ่ม **Save & test** (ต้องขึ้นข้อความสีเขียวว่า `Successfully queried the Prometheus API.`)
 
 4. **สร้าง Dashboard ติดตามระบบ:**
-   * ไปที่เมนู **Dashboards ➡️ New ➡️ New Dashboard**
-   * คลิก **Add visualization** ➡️ เลือก Data source เป็น **Prometheus**
+   * ไปที่เมนู **Dashboards -> New -> New Dashboard**
+   * คลิก **Add visualization** -> เลือก Data source เป็น **Prometheus**
    * ในช่อง PromQL Query ให้ใส่:
      ```promql
      rate(prometheus_http_requests_total[1m])
@@ -137,7 +137,7 @@ docker compose -f docker-compose.monitoring.yml down
 
 ---
 
-## 📝 งานที่ต้องส่ง (Submission)
+## งานที่ต้องส่ง (Submission)
 ถ่ายภาพหน้าจอเว็บเบราว์เซอร์บน Windows แสดง:
 1. หน้า Grafana Dashboard ที่มีกราฟ Time-series metrics กำลังเคลื่อนไหวอย่างชัดเจน
 2. หน้าต่าง Windows Terminal แสดงสถานะ `docker compose ps`

@@ -3,7 +3,7 @@
 
 ---
 
-## 🎯 วัตถุประสงค์
+## วัตถุประสงค์
 1. ติดตั้งและตั้งค่า Terraform CLI บนระบบปฏิบัติการ Windows
 2. ล็อกอินสร้าง Application Default Credentials (ADC) เพื่อให้ Terraform เชื่อมต่อกับ GCP ได้อย่างถูกต้อง
 3. เข้าใจหลักการ Declarative Configuration และวงจรชีวิตของ Terraform (`init`, `plan`, `apply`, `destroy`) ผ่าน PowerShell
@@ -11,7 +11,7 @@
 
 ---
 
-## 📋 ขั้นตอนการปฏิบัติการ
+## ขั้นตอนการปฏิบัติการ
 
 ### 1. ติดตั้ง Terraform บน Windows และตั้งค่า GCP Credentials
 1. **ติดตั้ง Terraform CLI:**
@@ -183,6 +183,6 @@ terraform destroy -auto-approve
 
 ---
 
-## 📝 งานที่ต้องส่ง (Submission)
+## งานที่ต้องส่ง (Submission)
 1. ส่งไฟล์ `main.tf` และ `variables.tf` ที่เขียนขึ้น
 2. ถ่ายภาพหน้าจอ Windows Terminal (PowerShell) แสดงผลลัพธ์ของ `terraform apply` ที่ระบุ `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.` พร้อมแสดงค่า `service_url`

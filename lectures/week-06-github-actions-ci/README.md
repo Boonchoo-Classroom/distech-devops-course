@@ -5,7 +5,7 @@
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **เข้าใจหลักการและวงจรชีวิตของ Continuous Integration (CI):** การรวมโค้ดบ่อยๆ ร่วมกับการทดสอบและตรวจคุณภาพอัตโนมัติ
 2. **เข้าใจโครงสร้างสถาปัตยกรรมของ GitHub Actions:** Workflows, Events, Jobs, Steps, Actions และ Runners
@@ -16,7 +16,7 @@
 
 ---
 
-## 🔄 2. Continuous Integration (CI) Philosophy
+## 2. Continuous Integration (CI) Philosophy
 
 Continuous Integration ไม่ใช่แค่ "การเขียนสคริปต์รันเทส" แต่เป็น **"วินัยในการพัฒนาซอฟต์แวร์"** ที่สมาชิกในทีมผสานโค้ดเข้าสู่กิ่งหลัก (Trunk/Main) วันละหลายครั้ง โดยทุกการรวมโค้ดจะถูกตรวจสอบด้วยระบบอัตโนมัติทันที:
 
@@ -30,27 +30,27 @@ Continuous Integration ไม่ใช่แค่ "การเขียนส�
   +─────────────────────────────────────────────────────────────+
   |              GitHub Actions CI Pipeline Runner              |
   |                                                             |
-  |  1. Checkout Code ➡️ 2. Setup Runtime ➡️ 3. Cache Restore   |
+  |  1. Checkout Code -> 2. Setup Runtime -> 3. Cache Restore   |
   |                                                             |
   |  4. Code Quality Check (Lint & Format Check: flake8)        |
-  |      ├─ ❌ Fail? ──> แจ้งเตือน Developer ทันที (Block PR)   |
-  |      └─ ✅ Pass                                             |
+  |      ├─ [ไม่ผ่าน] Fail? ──> แจ้งเตือน Developer ทันที (Block PR)   |
+  |      └─ [ผ่าน] Pass                                             |
   |                                                             |
   |  5. Run Automated Tests (pytest with Test Coverage)         |
-  |      ├─ ❌ Fail? ──> Fail Fast! บันทึก Error Log            |
-  |      └─ ✅ Pass                                             |
+  |      ├─ [ไม่ผ่าน] Fail? ──> Fail Fast! บันทึก Error Log            |
+  |      └─ [ผ่าน] Pass                                             |
   |                                                             |
   |  6. Build Test (Container Build Verification)               |
   |                                                             |
   +─────────────────────────────────────────────────────────────+
-        │ Status Check: SUCCESS ✅
+        │ Status Check: SUCCESS [ผ่าน]
         ▼
   [ Allow Merge to Main Branch & Ready for Deployment ]
 ```
 
 ---
 
-## 🏛️ 3. สถาปัตยกรรมของ GitHub Actions (Anatomy of GitHub Actions)
+## 3. สถาปัตยกรรมของ GitHub Actions (Anatomy of GitHub Actions)
 
 ```text
   +-----------------------------------------------------------------------------------+
@@ -79,7 +79,7 @@ Continuous Integration ไม่ใช่แค่ "การเขียนส�
 
 ---
 
-## ⚡ 4. เคล็ดลับการเพิ่มความเร็ว: Matrix Builds & Caching
+## 4. เคล็ดลับการเพิ่มความเร็ว: Matrix Builds & Caching
 
 ### 4.1 Dependency Caching
 โดยปกติ Runner จะเป็นเครื่องใหม่เอี่ยมทุกครั้ง ทำให้ต้องดาวน์โหลด `pip install` ใหม่หมดทุกรอบ ซึ่งเสียเวลา การเปิดใช้ Cache จะช่วยจำและโหลดไลบรารีเก่ามาใช้ทันที:
@@ -88,7 +88,7 @@ Continuous Integration ไม่ใช่แค่ "การเขียนส�
   uses: actions/setup-python@v5
   with:
     python-version: "3.11"
-    cache: "pip" # 🌟 แคชโฟลเดอร์ pip ตาม hash ของ requirements.txt อัตโนมัติ!
+    cache: "pip" #  แคชโฟลเดอร์ pip ตาม hash ของ requirements.txt อัตโนมัติ!
 ```
 
 ### 4.2 Matrix Strategy (การทดสอบแบบหลายเวอร์ชันพร้อมกัน)
@@ -109,7 +109,7 @@ jobs:
 
 ---
 
-## 💻 5. ตัวอย่างไฟล์ CI Workflow สมบูรณ์ (`.github/workflows/ci.yml`)
+## 5. ตัวอย่างไฟล์ CI Workflow สมบูรณ์ (`.github/workflows/ci.yml`)
 
 ```yaml
 name: Continuous Integration (CI)
@@ -160,12 +160,12 @@ jobs:
 
 ---
 
-## 🛡️ 6. การบังคับใช้ Branch Protection Rules
+## 6. การบังคับใช้ Branch Protection Rules
 
 การมี CI จะไร้ประโยชน์ทันทีหากนักพัฒนายังสามารถกด `git push origin main` ข้ามการทดสอบได้:
 
 ### Checklist การตั้งค่าบน GitHub:
-1. ไปที่ **Settings ➡️ Branches ➡️ Add branch protection rule**
+1. ไปที่ **Settings -> Branches -> Add branch protection rule**
 2. ระบุ Branch pattern: `main`
 3. ติ๊กถูกที่:
    * **`[x] Require a pull request before merging`** (ห้าม Push เข้า main ตรงๆ)
@@ -175,7 +175,7 @@ jobs:
 
 ---
 
-## ❓ 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. เพราะเหตุใดแต่ละ Job ใน GitHub Actions ถึงไม่สามารถแชร์ไฟล์ที่สร้างขึ้นระหว่างกันผ่านระบบไฟล์ในเครื่องได้โดยตรง (ทำไมต้องใช้ `actions/upload-artifact`)?
 2. หากมี Pull Request เปิดเข้ามา แล้วขั้นตอน Linting ผ่าน แต่ Unit Test พังไป 1 เคส ระบบจะอนุญาตให้ Merge โค้ดได้หรือไม่ หากตั้ง Branch Protection ไว้?
 3. Event `on: push` กับ `on: pull_request` ทำงานแตกต่างกันอย่างไรในมุมมองของการทดสอบโค้ดก่อนการรวมกิ่ง?

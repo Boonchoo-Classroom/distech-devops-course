@@ -3,7 +3,7 @@
 
 ---
 
-## 🎯 วัตถุประสงค์
+## วัตถุประสงค์
 1. เข้าใจกระบวนการทำ Continuous Deployment (CD) แบบอัตโนมัติจาก GitHub สู่ Production
 2. เชื่อมต่อ GitHub Actions กับ Google Cloud อย่างปลอดภัยผ่าน Workload Identity Federation (WIF) โดยไม่ต้องใช้ Long-lived Service Account Key
 3. ตั้งค่า CD Workflow ให้ทำงานเมื่อโค้ดถูก Merge เข้าสู่ Branch `main`
@@ -11,7 +11,7 @@
 
 ---
 
-## 📋 ขั้นตอนการปฏิบัติการ
+## ขั้นตอนการปฏิบัติการ
 
 ### 1. การตั้งค่าสิทธิ์บน GCP ผ่าน PowerShell
 เปิด Windows Terminal (PowerShell) แล้วตั้งค่าตัวแปรและสิทธิ์สำหรับ Service Account ที่ GitHub Actions จะใช้เชื่อมต่อ:
@@ -43,7 +43,7 @@ gcloud projects add-iam-policy-binding $env:GCP_PROJECT_ID `
 
 ### 2. นำค่า Configuration ไปใส่ใน GitHub Secrets
 1. เปิดเบราว์เซอร์ เข้าไปที่ **GitHub Repository ของตนเอง**
-2. ไปที่ **Settings ➡️ Secrets and variables ➡️ Actions**
+2. ไปที่ **Settings -> Secrets and variables -> Actions**
 3. คลิกปุ่มสีเขียว **New repository secret** เพื่อเพิ่มค่าต่อไปนี้:
    * `GCP_PROJECT_ID`: รหัสโปรเจกต์ GCP ของนิสิต (เช่น `devops-course-66xxxx`)
    * `WIF_PROVIDER`: ค่า Full Resource Name ของ Workload Identity Provider
@@ -121,6 +121,6 @@ jobs:
 
 ---
 
-## 📝 งานที่ต้องส่ง (Submission)
-1. ส่งลิงก์ GitHub Actions CD Run ที่สำเร็จ (สีเขียว ✔)
+## งานที่ต้องส่ง (Submission)
+1. ส่งลิงก์ GitHub Actions CD Run ที่สำเร็จ (สีเขียว [ผ่าน])
 2. ส่ง Live Cloud Run URL พร้อมระบุข้อความ JSON payload ที่ได้รับซึ่งแสดงเวอร์ชันใหม่ล่าสุด

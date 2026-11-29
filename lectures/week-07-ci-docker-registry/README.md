@@ -5,7 +5,7 @@
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **เข้าใจบทบาทของ Container Registry:** เปรียบเทียบระหว่าง Docker Hub, GitHub Container Registry (GHCR) และ Google Artifact Registry (GAR)
 2. **เข้าใจกลไกการยืนยันตัวตนแบบปลอดภัย:** การใช้ `GITHUB_TOKEN` อัตโนมัติใน GitHub Actions โดยไม่ต้องใช้รหัสผ่านส่วนตัว
@@ -15,7 +15,7 @@
 
 ---
 
-## 📦 2. Container Registries Comparison
+## 2. Container Registries Comparison
 
 Container Registry คือคลังจัดเก็บและแจกจ่าย OCI Container Images:
 
@@ -41,7 +41,7 @@ Container Registry คือคลังจัดเก็บและแจก�
 
 ---
 
-## 🏷️ 3. กลยุทธ์การตั้ง Image Tag (Tagging Strategy)
+## 3. กลยุทธ์การตั้ง Image Tag (Tagging Strategy)
 
 หนึ่งในข้อผิดพลาดร้ายแรงที่สุดในวงการ DevOps คือการใช้ **`:latest`** บนระบบ Production!
 
@@ -64,11 +64,11 @@ Container Registry คือคลังจัดเก็บและแจก�
 
 ---
 
-## 💻 4. Docker Buildx & Multi-Platform Architecture
+## 4. Docker Buildx & Multi-Platform Architecture
 
 ปัจจุบัน Developer มักใช้เครื่อง Apple Silicon (ชิป ARM64 เช่น M1/M2/M3) แต่เซิร์ฟเวอร์บน Cloud ส่วนใหญ่เป็นชิป Intel/AMD (x86_64 หรือ AMD64)
 
-> ⚠️ หาก Build บนชิป Apple Silicon แล้ว Push ขึ้น Cloud ตรงๆ Server อาจจะรันไม่ขึ้นและฟ้อง Error: **`exec /bin/sh: exec format error`**
+> [ข้อควรระวัง] หาก Build บนชิป Apple Silicon แล้ว Push ขึ้น Cloud ตรงๆ Server อาจจะรันไม่ขึ้นและฟ้อง Error: **`exec /bin/sh: exec format error`**
 
 **ทางแก้:** ใช้ **Docker Buildx** ร่วมกับ QEMU เพื่อ Build ให้รองรับทั้งสองสถาปัตยกรรมพร้อมกัน:
 ```yaml
@@ -88,7 +88,7 @@ Container Registry คือคลังจัดเก็บและแจก�
 
 ---
 
-## 🚀 5. ตัวอย่าง Workflow การ Build & Push ขึ้น GHCR
+## 5. ตัวอย่าง Workflow การ Build & Push ขึ้น GHCR
 
 ```yaml
 name: Build and Push to GHCR
@@ -143,7 +143,7 @@ jobs:
 
 ---
 
-## ❓ 6. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 6. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. เพราะเหตุใดการใช้ `secrets.GITHUB_TOKEN` ในการ Login เข้า GHCR จึงปลอดภัยกว่าการสร้าง Personal Access Token (PAT) มาใส่เป็น Secret ด้วยตนเอง?
 2. หากคุณต้องการให้ทีม Operations สามารถ Rollback ระบบกลับไปยังเวอร์ชันก่อนหน้าได้ทันทีเมื่อเกิดเหตุฉุกเฉิน คุณควรเลือกใช้ Image Tag รูปแบบใด?
 3. Docker Build Cache ชนิด `type=gha` (GitHub Actions Cache) ช่วยแก้ปัญหาความเร็วในการรัน `docker build` บน Cloud Runner ได้อย่างไร?

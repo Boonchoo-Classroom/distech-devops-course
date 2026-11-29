@@ -8,7 +8,7 @@
 
 ---
 
-## 🗂️ โครงสร้างโฟลเดอร์ในคลังข้อมูลนี้
+## โครงสร้างโฟลเดอร์ในคลังข้อมูลนี้
 
 ```text
 distech-devops-course/
@@ -36,18 +36,18 @@ distech-devops-course/
 
 ---
 
-## 🚀 การเริ่มต้นใช้งานสำหรับนิสิต (Getting Started for Students)
+## การเริ่มต้นใช้งานสำหรับนิสิต (Getting Started for Students)
 
 Repository นี้ถูกจัดทำเป็น **GitHub Template Repository** เพื่อให้นิสิตแต่ละคนนำไปใช้เป็นพื้นที่ส่งงาน ปฏิบัติการ Lab และจัดทำ Portfolio ตลอดทั้งภาคการศึกษา
 
 ### 1. การสร้าง Repository ส่วนตัวจาก Template
 1. เข้าไปที่หน้า Repository หลักของรายวิชานี้บน GitHub
-2. คลิกปุ่มสีเขียว **"Use this template"** ➡️ เลือก **"Create a new repository"**
+2. คลิกปุ่มสีเขียว **"Use this template"** -> เลือก **"Create a new repository"**
 3. **ตั้งค่า Repository ของตนเอง:**
    * **Repository name:** ตั้งชื่อตามรูปแบบ `devops-2026-<หมู่>-<รหัสนิสิต>` (เช่น `devops-2026-880-66012345`)
    * **Visibility:** เลือกเป็น **`Private`** (เพื่อความปลอดภัยของ Cloud Secrets และป้องกันการคัดลอกโค้ด)
 4. **เพิ่มอาจารย์และผู้ช่วยสอน (TA) เป็น Collaborator:**
-   * ไปที่แท็บ **Settings** ของ Repo ตนเอง ➡️ เลือกเมนู **Collaborators** (แถบซ้าย)
+   * ไปที่แท็บ **Settings** ของ Repo ตนเอง -> เลือกเมนู **Collaborators** (แถบซ้าย)
    * คลิก **Add people** แล้วค้นหา GitHub Username ของอาจารย์ผู้สอน
 5. **Clone ลงสู่เครื่องคอมพิวเตอร์ของตนเอง:**
    ```bash
@@ -98,7 +98,7 @@ git push origin main
 
 ---
 
-## 📅 ตารางการเรียนการสอน (Weekly Roadmap)
+## ตารางการเรียนการสอน (Weekly Roadmap)
 
 | สัปดาห์ | หัวข้อเนื้อหา | สื่อการสอน (Lecture) | คู่มือปฏิบัติการ (Lab) | Stack / Tools |
 | :---: | :--- | :---: | :---: | :---: |
@@ -121,7 +121,7 @@ git push origin main
 
 ---
 
-## 🛠️ เครื่องมือที่จำเป็นต้องติดตั้งสำหรับนิสิต (Prerequisites)
+## เครื่องมือที่จำเป็นต้องติดตั้งสำหรับนิสิต (Prerequisites)
 1. **Git:** [https://git-scm.com/downloads](https://git-scm.com/downloads)
 2. **Visual Studio Code:** [https://code.visualstudio.com/](https://code.visualstudio.com/)
 3. **Docker Desktop:** [https://www.docker.com/products/docker-desktop/](https://www.docker.com/products/docker-desktop/) (หรือ OrbStack สำหรับ macOS)
@@ -131,7 +131,7 @@ git push origin main
 
 ---
 
-## 👨‍🏫 อาจารย์ผู้สอน
+## ‍ อาจารย์ผู้สอน
 * **อ.บุญชู จิตนุพงศ์** (Boonchoo Jitnupong)
 * Email: [jitnupong.b@live.ku.th](mailto:jitnupong.b@live.ku.th)
 * ภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ คณะวิทยาศาสตร์ ศรีราชา มหาวิทยาลัยเกษตรศาสตร์

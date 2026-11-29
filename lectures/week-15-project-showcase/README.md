@@ -5,29 +5,29 @@
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **สังเคราะห์องค์ความรู้ทั้งหมดตลอด 15 สัปดาห์:** นำเสนอระบบซอฟต์แวร์ที่มีวงจรส่งมอบแบบ DevOps เต็มรูปแบบ
-2. **ปฏิบัติตามเกณฑ์ Live Demonstration Protocol:** สาธิตการแก้ไขโค้ดสดๆ ➡️ การรัน CI อัตโนมัติ ➡️ การ Deploy ขึ้น Google Cloud Run แบบ Zero-Downtime
+2. **ปฏิบัติตามเกณฑ์ Live Demonstration Protocol:** สาธิตการแก้ไขโค้ดสดๆ -> การรัน CI อัตโนมัติ -> การ Deploy ขึ้น Google Cloud Run แบบ Zero-Downtime
 3. **สื่อสารสถาปัตยกรรมระดับวิศวกร (Architecture Walkthrough):** อธิบายผังระบบ, CI/CD Pipeline, Security Gates, และ Observability Dashboards
 4. **จัดทำ Repository Portfolio ระดับมาตรฐานวิชาชีพ:** ปรับปรุง README, สถาปัตยกรรม และ Badges เพื่อใช้แนบในการสมัครงานตำแหน่ง Software Engineer / DevOps Engineer
 
 ---
 
-## 🏆 2. กติกาและเกณฑ์การนำเสนอโครงงานกลุ่ม (Capstone Presentation)
+## 2. กติกาและเกณฑ์การนำเสนอโครงงานกลุ่ม (Capstone Presentation)
 
 แต่ละกลุ่มจะมีเวลาในการนำเสนอรวมทั้งสิ้น **15 นาที** (แบ่งเป็น นำเสนอ 10 นาที + ถามตอบโดยอาจารย์และเพื่อนร่วมชั้น 5 นาที):
 
 ```text
   [ 0 - 3 นาที ] ──> สรุปแนวคิดของระบบ (System Overview) และผัง Architecture Diagram
-  [ 3 - 8 นาที ] ──> 🌟 Live Demonstration (สาธิตระบบสดตามขั้นตอนในหัวข้อที่ 3)
+  [ 3 - 8 นาที ] ──>  Live Demonstration (สาธิตระบบสดตามขั้นตอนในหัวข้อที่ 3)
   [ 8 - 10 นาที] ──> แสดง Observability Dashboard, Security Scan Report และปัญหาที่พบ
   [ 10 - 15 นาที]──> ถามตอบเชิงลึก (Q&A and Code Review)
 ```
 
 ---
 
-## 🎬 3. ขั้นตอนการสาธิตระบบสด (Live Demonstration Protocol)
+## 3. ขั้นตอนการสาธิตระบบสด (Live Demonstration Protocol)
 
 การสาธิตสดต้องครอบคลุม 4 สเต็ปสำคัญดังนี้:
 
@@ -53,7 +53,7 @@ Step 4: Observability in Action
 
 ---
 
-## 🌟 4. การปรับแต่ง Repository ให้เป็น "Portfolio ระดับเทพ"
+## 4. การปรับแต่ง Repository ให้เป็น "Portfolio ระดับเทพ"
 
 หลังจบการนำเสนอ นิสิตทุกคนควรแปลง Repo โครงงานให้กลายเป็นชิ้นงานเด่นบน GitHub โปรไฟล์ของตนเอง:
 
@@ -66,7 +66,7 @@ Step 4: Observability in Action
 
 ---
 
-## 🎓 5. สรุปภาพรวมองค์ความรู้ตลอดภาคการศึกษา (Course Retrospective)
+## 5. สรุปภาพรวมองค์ความรู้ตลอดภาคการศึกษา (Course Retrospective)
 
 ```text
     "DevOps ไม่ใช่เพียงแค่เครื่องมือ Docker, Kubernetes หรือ GitHub Actions

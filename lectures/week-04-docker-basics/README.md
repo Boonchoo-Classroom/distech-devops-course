@@ -5,7 +5,7 @@
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **อธิบายความแตกต่างเชิงสถาปัตยกรรม** ระหว่าง Virtual Machines (Hypervisor) และ Containers (Shared OS Kernel) ได้อย่างลึกซึ้ง
 2. **เข้าใจกลไกเบื้องหลังของ Linux Kernel:** Namespaces (การแยกมุมมองของ Process) และ Control Groups (cgroups: การจำกัดทรัพยากร)
@@ -15,7 +15,7 @@
 
 ---
 
-## 🏗️ 2. Virtual Machines vs Containers
+## 2. Virtual Machines vs Containers
 
 ```text
        Virtual Machines (Heavyweight)                    Containers (Lightweight)
@@ -43,7 +43,7 @@
 
 ---
 
-## 🐧 3. เบื้องหลังความลับของ Linux: อะไรทำให้เกิด Container?
+## 3. เบื้องหลังความลับของ Linux: อะไรทำให้เกิด Container?
 
 Container ไม่ใช่ "กล่องจำลองฮาร์ดแวร์" แต่คือ **"Process ปกติบน Linux ที่ถูกสวมแว่นตาพิเศษและถูกจำกัดขอบเขต"** ผ่าน 2 กลไกหลักของ Linux Kernel:
 
@@ -64,13 +64,13 @@ cgroups ทำหน้าที่ควบคุมและจำกัดก
 
 ---
 
-## 🗂️ 4. Image Layers & Union File System (OverlayFS)
+## 4. Image Layers & Union File System (OverlayFS)
 
 Docker Image ประกอบด้วย **Read-Only Layers ซ้อนกันเป็นชั้นๆ**:
 
 ```text
   +-------------------------------------------------------------+
-  | [Container Layer] Read-Write Layer (ชั่วคราว: หายไปเมื่อลบ Container)| ⬅️ เขียนตรงนี้
+  | [Container Layer] Read-Write Layer (ชั่วคราว: หายไปเมื่อลบ Container)| ⬅ เขียนตรงนี้
   +-------------------------------------------------------------+
   | [Image Layer 4] CMD ["uvicorn", "main:app", ...]  (Read-Only)|
   | [Image Layer 3] COPY . /app                       (Read-Only)|
@@ -84,7 +84,7 @@ Docker Image ประกอบด้วย **Read-Only Layers ซ้อนก�
 
 ---
 
-## 📄 5. เจาะลึกคำสั่งใน Dockerfile & Best Practices
+## 5. เจาะลึกคำสั่งใน Dockerfile & Best Practices
 
 ### 5.1 เปรียบเทียบคำสั่งที่คนสับสนบ่อย:
 * **`COPY` vs `ADD`:** 
@@ -139,7 +139,7 @@ CMD ["python", "-m", "uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "
 
 ---
 
-## ❓ 6. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 6. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. ทำไมการวางคำสั่ง `COPY requirements.txt .` และ `RUN pip install ...` ไว้ก่อนคำสั่ง `COPY src/ .` ใน Dockerfile ถึงช่วยประหยัดเวลาในการ Build ได้มหาศาล?
 2. หากสั่งรันโปรแกรมใน Container โดยไม่ระบุ `USER` ใดๆ โปรแกรมนั้นจะรันด้วยสิทธิ์อะไร และมีความเสี่ยงด้าน Security อย่างไร?
 3. อธิบายความสัมพันธ์และหน้าที่ของ `dockerd`, `containerd`, และ `runc` ในสถาปัตยกรรมของ Docker Engine ยุคใหม่

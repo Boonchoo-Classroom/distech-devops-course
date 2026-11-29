@@ -3,7 +3,7 @@
 
 ---
 
-## 🎯 วัตถุประสงค์
+## วัตถุประสงค์
 1. เข้าใจโครงสร้างการทำงาน 3 สถานะของ Git (Working Directory, Staging Area, Repository)
 2. ใช้คำสั่งพื้นฐานในการควบคุมเวอร์ชันของซอฟต์แวร์ผ่าน Windows Terminal (PowerShell หรือ Git Bash)
 3. ป้องกันปัญหา Line Endings บน Windows ด้วยไฟล์ `.gitattributes`
@@ -11,7 +11,7 @@
 
 ---
 
-## 📋 ขั้นตอนการปฏิบัติการ
+## ขั้นตอนการปฏิบัติการ
 
 > [!TIP]
 > นิสิตสามารถเปิดโปรแกรม **Windows Terminal** แล้วเลือกแท็บ **PowerShell** หรือ **Git Bash** ในการทำแล็บนี้ได้ตามความถนัด
@@ -108,5 +108,5 @@ git log --oneline
 
 ---
 
-## 📝 งานที่ต้องส่ง (Submission)
+## งานที่ต้องส่ง (Submission)
 ส่งลิงก์ GitHub Repository `devops-lab02` ของนิสิต ซึ่งต้องมีประวัติการ Commit อย่างน้อย 3 ครั้งที่มี Commit Message ชัดเจนตามรูปแบบ Conventional Commits (เช่น `feat:`, `chore:`, `fix:`)

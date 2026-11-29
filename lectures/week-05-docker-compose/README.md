@@ -5,7 +5,7 @@
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **เข้าใจสถาปัตยกรรม Multi-Tier System:** การประกอบร่างระหว่าง Web/API, Database (PostgreSQL) และ In-memory Cache (Redis)
 2. **เข้าใจกลไก Docker Networking & Service Discovery:** การทำงานของ Internal DNS ภายใน User-Defined Bridge Network
@@ -15,7 +15,7 @@
 
 ---
 
-## 🌐 2. Multi-Tier Architecture & Docker Networking
+## 2. Multi-Tier Architecture & Docker Networking
 
 เมื่อแอปพลิเคชันมีความซับซ้อน เราไม่ควรยัดทุกอย่างลงใน Container เดียว (Single Container Anti-Pattern) แต่ควรแยกหน้าที่ตามหลัก **Single Responsibility Principle**:
 
@@ -44,7 +44,7 @@
 
 ---
 
-## 💾 3. Data Persistence: Named Volumes vs Bind Mounts
+## 3. Data Persistence: Named Volumes vs Bind Mounts
 
 Container โดยธรรมชาติเป็น **Stateless & Ephemeral** (ข้อมูลใน Container Layer จะหายไปทันทีเมื่อสั่งลบ Container) จึงต้องใช้ระบบ Mount ภายนอก:
 
@@ -60,7 +60,7 @@ Container โดยธรรมชาติเป็น **Stateless & Ephemeral*
 
 ---
 
-## ⏱️ 4. การจัดการ Startup Dependency & Healthchecks
+## 4. การจัดการ Startup Dependency & Healthchecks
 
 ปัญหาคลาสสิกของ Docker Compose คือ: **"API สตาร์ตเร็วกว่า Database ทำให้ API พัง (Crash-loop) เพราะต่อฐานข้อมูลไม่ติด"**
 
@@ -89,12 +89,12 @@ services:
       - "8080:8000"
     depends_on:
       db:
-        condition: service_healthy  # 🌟 รอจนกระทั่ง db ผ่าน Healthcheck ก่อนจึงจะเริ่มรัน api!
+        condition: service_healthy  #  รอจนกระทั่ง db ผ่าน Healthcheck ก่อนจึงจะเริ่มรัน api!
 ```
 
 ---
 
-## 💻 5. โครงสร้างไฟล์ `docker-compose.yml` สมบูรณ์
+## 5. โครงสร้างไฟล์ `docker-compose.yml` สมบูรณ์
 
 ```yaml
 version: '3.8'
@@ -149,7 +149,7 @@ networks:
 
 ---
 
-## 🛠️ 6. คำสั่ง Docker Compose ที่ใช้ในชีวิตจริง
+## 6. คำสั่ง Docker Compose ที่ใช้ในชีวิตจริง
 
 | คำสั่ง | คำอธิบาย |
 | :--- | :--- |
@@ -162,7 +162,7 @@ networks:
 
 ---
 
-## ❓ 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. ทำไมเราจึงไม่ควรระบุ `ports: - "5432:5432"` ให้กับ Service ฐานข้อมูล หากมีเพียง Service ภายใน Network เดียวกันเท่านั้นที่ต้องเชื่อมต่อกับมัน?
 2. อธิบายความแตกต่างระหว่างคำสั่ง `docker compose down` ธรรมดา กับ `docker compose down -v`?
 3. หาก Service A และ Service B อยู่ในไฟล์ `docker-compose.yml` เดียวกัน แต่อยู่คนละ `networks` ที่ไม่มีจุดเชื่อมกัน ทั้งสอง Service จะสามารถสื่อสารกันผ่าน Service Name ได้หรือไม่?

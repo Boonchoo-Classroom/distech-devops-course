@@ -3,7 +3,7 @@
 
 ---
 
-## 🎯 วัตถุประสงค์
+## วัตถุประสงค์
 1. เข้าใจโครงสร้างของ GitHub Actions (Workflows, Events, Jobs, Steps, Runners, Matrix)
 2. เขียน Automated CI Workflow สำหรับสถาปัตยกรรม **Multi-Tier Stack (Frontend: PHP + Backend: Python FastAPI)**
 3. ตรวจสอบคุณภาพโค้ด (Linting) และรัน Automated Tests แบบคู่ขนาน (Parallel Jobs) ทั้งฝั่งหน้าบ้านและหลังบ้าน
@@ -11,7 +11,7 @@
 
 ---
 
-## 💻 โครงสร้างแอปพลิเคชัน Multi-Tier ใน Lab นี้
+## โครงสร้างแอปพลิเคชัน Multi-Tier ใน Lab นี้
 
 ในสถาปัตยกรรมจริง ซอฟต์แวร์มักประกอบด้วยหลายส่วนทำงานร่วมกัน ในแล็บนี้เราจำลองระบบ 2 ส่วน:
 * **Frontend Tier (หน้าบ้าน - PHP 8.2):** รับผิดชอบหน้าเว็บส่วนต่อประสานผู้ใช้ อยู่ในโฟลเดอร์ `frontend/`
@@ -21,7 +21,7 @@
 
 ---
 
-## 📋 ขั้นตอนการปฏิบัติการ
+## ขั้นตอนการปฏิบัติการ
 
 ### 1. ทดสอบรันการตรวจสอบในเครื่อง Windows (Local Pre-commit Testing)
 
@@ -50,7 +50,7 @@ pytest tests/ -v
 cd ../frontend
 docker run --rm -v ${PWD}:/app -w /app php:8.2-cli php tests/test_syntax.php
 ```
-* **ผลลัพธ์ที่ถูกต้อง:** `✔ Syntax OK: index.php` และ `All PHP Frontend tests passed successfully!`
+* **ผลลัพธ์ที่ถูกต้อง:** `[ผ่าน] Syntax OK: index.php` และ `All PHP Frontend tests passed successfully!`
 
 ---
 
@@ -194,7 +194,7 @@ git push origin main
    - Branch name pattern: `main`
    - ติ๊กเลือก:
      - `Require a pull request before merging`
-     - `Require status checks to pass before merging` ➡️ ค้นหาและเลือกทั้ง 2 เช็ค:
+     - `Require status checks to pass before merging` -> ค้นหาและเลือกทั้ง 2 เช็ค:
        - `1. Backend Tests (Python)`
        - `2. Frontend Tests (PHP)`
    - กด **Create** หรือ **Save Changes**
@@ -202,6 +202,6 @@ git push origin main
 
 ---
 
-## 📝 งานที่ต้องส่ง (Submission)
-1. ส่งลิงก์ GitHub Actions Run ที่แสดงสถานะผ่านสำเร็จครบทั้ง 3 Jobs (สีเขียว ✔)
+## งานที่ต้องส่ง (Submission)
+1. ส่งลิงก์ GitHub Actions Run ที่แสดงสถานะผ่านสำเร็จครบทั้ง 3 Jobs (สีเขียว [ผ่าน])
 2. ถ่ายภาพหน้าจอ Pull Request ที่ถูกระบบ Branch Protection บล็อกไว้เมื่อเกิดข้อผิดพลาดในการทดสอบ

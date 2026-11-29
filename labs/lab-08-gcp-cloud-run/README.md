@@ -3,7 +3,7 @@
 
 ---
 
-## 🎯 วัตถุประสงค์
+## วัตถุประสงค์
 1. ติดตั้งและตั้งค่าการใช้งาน Google Cloud SDK (`gcloud` CLI) บนระบบปฏิบัติการ Windows
 2. สร้าง Google Artifact Registry เพื่อจัดเก็บ Container Images บน Cloud
 3. สั่ง Build และ Deploy Container ขึ้นสู่ Google Cloud Run ผ่าน PowerShell
@@ -11,7 +11,7 @@
 
 ---
 
-## 📋 ขั้นตอนการปฏิบัติการ
+## ขั้นตอนการปฏิบัติการ
 
 ### 1. ติดตั้งและล็อกอิน Google Cloud SDK บน Windows
 1. **ติดตั้ง Google Cloud CLI บน Windows:**
@@ -108,6 +108,6 @@ Start-Process $SERVICE_URL
 
 ---
 
-## 📝 งานที่ต้องส่ง (Submission)
+## งานที่ต้องส่ง (Submission)
 1. ส่งลิงก์ Live Service URL บน Cloud Run ที่เปิดเข้าใช้งานได้จริงผ่านอินเทอร์เน็ต
 2. ถ่ายภาพหน้าจอ Google Cloud Console หน้า Cloud Run แสดงสถานะสีเขียว (Ready) และหน้ารายละเอียดของ Service

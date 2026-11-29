@@ -5,7 +5,7 @@
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **แยกแยะความแตกต่างระหว่าง Monitoring (การเฝ้าระวัง) และ Observability (การสังเกตการณ์ระบบ)** ผ่าน 3 เสาหลัก (Metrics, Logs, Traces)
 2. **เข้าใจกลไกการเก็บข้อมูลของ Prometheus (Pull-based Scraper):** การทำงานของ Target Scrape, Time-Series Database (TSDB) และ Exporters
@@ -15,7 +15,7 @@
 
 ---
 
-## 👁️ 2. Monitoring vs Observability
+## 2. Monitoring vs Observability
 
 ```text
   Monitoring (แบบดั้งเดิม - รู้ว่าเกิดอะไรขึ้น):
@@ -32,7 +32,7 @@
 
 ---
 
-## 📊 3. สถาปัตยกรรมของ Prometheus & Grafana
+## 3. สถาปัตยกรรมของ Prometheus & Grafana
 
 Prometheus ใช้โมเดลแบบ **Pull Model (Scraping)** ซึ่งเป็นเอกลักษณ์สำคัญ:
 
@@ -57,7 +57,7 @@ Prometheus ใช้โมเดลแบบ **Pull Model (Scraping)** ซึ่
 
 ---
 
-## 🔢 4. ชนิดของ Metrics ใน Prometheus
+## 4. ชนิดของ Metrics ใน Prometheus
 
 ```text
 1. Counter (ตัวนับที่เพิ่มขึ้นเรื่อยๆ ห้ามลดลง เว้นแต่ระบบรีสตาร์ต):
@@ -76,7 +76,7 @@ Prometheus ใช้โมเดลแบบ **Pull Model (Scraping)** ซึ่
 
 ---
 
-## 🎯 5. ระเบียบวิธีวัดผล: USE Method vs RED Method
+## 5. ระเบียบวิธีวัดผล: USE Method vs RED Method
 
 ### 5.1 RED Method (สำหรับ Web APIs / Microservices)
 คิดค้นโดย Tom Wilkie เพื่อติดตามประสบการณ์ของผู้ใช้งานโดยตรง:
@@ -101,7 +101,7 @@ Prometheus ใช้โมเดลแบบ **Pull Model (Scraping)** ซึ่
 
 ---
 
-## 💻 6. การสร้าง Expose Endpoint ใน FastAPI (`/metrics`)
+## 6. การสร้าง Expose Endpoint ใน FastAPI (`/metrics`)
 
 ```python
 from fastapi import FastAPI
@@ -120,7 +120,7 @@ app.mount("/metrics", metrics_app)
 
 ---
 
-## ❓ 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. ทำไมเราจึงไม่ควรนำค่า Counter (เช่น `http_requests_total`) มาพลอตกราฟตรงๆ แต่ต้องครอบด้วยฟังก์ชัน `rate()` เสมอ?
 2. ในการวิเคราะห์ Latency ของระบบ ทำไมการดูค่า **Percentile 95 (p95) หรือ Percentile 99 (p99)** ถึงสะท้อนปัญหาจริงของผู้ใช้ได้ดีกว่าค่าเฉลี่ย (Average)?
 3. อธิบายข้อดีของโมเดล Pull (ที่ Prometheus เดินไปดึงข้อมูลเอง) เทียบกับโมเดล Push (ที่แอปยิงข้อมูลไปหาเซิร์ฟเวอร์)

@@ -3,7 +3,7 @@
 
 ---
 
-## 🎯 วัตถุประสงค์
+## วัตถุประสงค์
 1. เข้าใจบทบาทของ Container Registry ในวงจร CI/CD สำหรับจัดเก็บและกระจาย Software Artifacts
 2. สร้าง GitHub Actions Workflow เพื่อ Build และ Publish Container Images สำหรับระบบ **Multi-Tier (PHP Frontend + Python Backend)** ไปยัง **GitHub Container Registry (GHCR)** พร้อมกันผ่าน Matrix Strategy
 3. กำหนด Version Tagging อัตโนมัติตาม Git Branch (`main`) และ Git Commit SHA
@@ -11,7 +11,7 @@
 
 ---
 
-## 📋 ขั้นตอนการปฏิบัติการ
+## ขั้นตอนการปฏิบัติการ
 
 ### 1. เขียนไฟล์ Workflow สำหรับ Publish หลาย Container `.github/workflows/docker-publish.yml`
 
@@ -168,6 +168,6 @@ docker compose -f docker-compose.ghcr.yml ps
 
 ---
 
-## 📝 งานที่ต้องส่ง (Submission)
+## งานที่ต้องส่ง (Submission)
 1. ส่งลิงก์ Packages บน GitHub Container Registry ของตนเอง (ทั้ง Frontend และ Backend)
 2. ถ่ายภาพหน้าจอเว็บเบราว์เซอร์ `http://localhost:8000` ที่แสดงหน้าเว็บ PHP เชื่อมต่อกับ Backend ที่ดึงมาจาก GHCR ได้สำเร็จ พร้อมภาพหน้าต่าง PowerShell ที่แสดง `docker compose -f docker-compose.ghcr.yml ps`

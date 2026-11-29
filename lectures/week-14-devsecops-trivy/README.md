@@ -5,7 +5,7 @@
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **เข้าใจปรัชญา Shift-Left Security:** การย้ายการตรวจสอบความปลอดภัยมาไว้ตั้งแต่ช่วงต้นของกระบวนการพัฒนา (Coding & CI)
 2. **จำแนกประเภทของการทดสอบความปลอดภัยใน CI/CD Pipeline:** Secret Scanning, SAST, SCA, Container Scanning, และ DAST
@@ -15,17 +15,17 @@
 
 ---
 
-## 🛡️ 2. The Shift-Left Security Philosophy
+## 2. The Shift-Left Security Philosophy
 
 ในอดีต ความปลอดภัย (Security) มักเป็นขั้นตอนสุดท้ายก่อนปล่อยระบบ ซึ่งทำให้ค่าใช้จ่ายในการแก้ไขสูงมาก:
 
 ```text
   Traditional Security:
-  [ Plan ➡️ Code ➡️ Build ➡️ Test ➡️ Deploy ] ──> 🛑 [ Security Audit (สัปดาห์สุดท้าย!) ]
+  [ Plan -> Code -> Build -> Test -> Deploy ] ──>  [ Security Audit (สัปดาห์สุดท้าย!) ]
   • ปัญหา: พบช่องโหว่ใหญ่ตอนใกล้เปิดตัว ต้องรื้อแก้โค้ดใหม่ทั้งหมด หรือปล่อยระบบทั้งที่มีช่องโหว่
 
   DevSecOps (Shift-Left):
-  [ Plan ➡️ 🛡️ Code ➡️ 🛡️ Build ➡️ 🛡️ Test ➡️ 🛡️ Deploy ➡️ 🛡️ Monitor ]
+  [ Plan ->  Code ->  Build ->  Test ->  Deploy ->  Monitor ]
              │           │           │
        Secret Scan    SAST/SCA    Container Scan (Trivy)
   • ตรวจสอบความปลอดภัยตั้งแต่ก้าวแรก พบเร็ว แก้ง่าย ปลอดภัยตลอดวงจรชีวิต
@@ -33,7 +33,7 @@
 
 ---
 
-## 🔬 3. The 4 Pillars of Automated Security Testing
+## 3. The 4 Pillars of Automated Security Testing
 
 ```text
   1. Secret Scanning (Gitleaks, Trufflehog):
@@ -51,7 +51,7 @@
 
 ---
 
-## 💻 4. ตัวอย่างการเพิ่ม Security Gate ใน GitHub Actions (`security.yml`)
+## 4. ตัวอย่างการเพิ่ม Security Gate ใน GitHub Actions (`security.yml`)
 
 ```yaml
 name: DevSecOps Automated Scanning
@@ -99,14 +99,14 @@ jobs:
         with:
           image-ref: 'local/sample-app:scan'
           format: 'table'
-          exit-code: '1' # 🌟 บังคับ Pipeline ล้มเหลวทันทีถ้าเจอช่องโหว่!
+          exit-code: '1' #  บังคับ Pipeline ล้มเหลวทันทีถ้าเจอช่องโหว่!
           ignore-unfixed: true
           severity: 'CRITICAL,HIGH'
 ```
 
 ---
 
-## ❓ 5. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 5. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. ทำไมการใช้ Base Image ชนิด `python:3.11-alpine` หรือ `python:3.11-slim` จึงมีจำนวนช่องโหว่ความปลอดภัยน้อยกว่า `python:3.11` (Full Image)?
 2. หาก Gitleaks ตรวจพบรหัสผ่านใน Git History ย้อนหลังเมื่อ 3 วันที่แล้ว แม้ว่าในโค้ดปัจจุบันจะลบออกไปแล้ว ทำไมเราจึงต้องทำการ Revoke/Rotate รหัสผ่านนั้นใหม่ทันที?
 3. อธิบายความแตกต่างระหว่าง CVE (Common Vulnerabilities and Exposures) และ CVSS (Common Vulnerability Scoring System)

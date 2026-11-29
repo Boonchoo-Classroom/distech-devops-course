@@ -7,7 +7,7 @@
 
 ---
 
-## 🗂️ โครงสร้างโฟลเดอร์
+## โครงสร้างโฟลเดอร์
 
 ```text
 sample-app/
@@ -29,7 +29,7 @@ sample-app/
 
 ---
 
-## 🚀 วิธีการทดสอบรันในเครื่อง (Local Development บน Windows)
+## วิธีการทดสอบรันในเครื่อง (Local Development บน Windows)
 
 ### 1. วิธีที่สะดวกที่สุด: รันด้วย Docker Compose (แนะนำ)
 เปิด Windows Terminal (PowerShell) ในโฟลเดอร์ `sample-app/`:
@@ -42,9 +42,9 @@ docker compose ps
 ```
 
 * **เปิดเข้าใช้งานผ่านเบราว์เซอร์:**
-  * 🌐 **Frontend Web UI (PHP):** [http://localhost:8000](http://localhost:8000) (หน้าบ้านทดสอบยิง Request ข้ามคอนเทนเนอร์)
-  * ⚙️ **Backend REST API (FastAPI):** [http://localhost:8080](http://localhost:8080)
-  * 📖 **API Interactive Swagger Docs:** [http://localhost:8080/docs](http://localhost:8080/docs)
+  * **Frontend Web UI (PHP):** [http://localhost:8000](http://localhost:8000) (หน้าบ้านทดสอบยิง Request ข้ามคอนเทนเนอร์)
+  * **Backend REST API (FastAPI):** [http://localhost:8080](http://localhost:8080)
+  * **API Interactive Swagger Docs:** [http://localhost:8080/docs](http://localhost:8080/docs)
 
 * **ดู Log และการหยุดทำงาน:**
   ```powershell
@@ -77,7 +77,7 @@ docker compose ps
 
 ---
 
-## 🔄 CI/CD Pipeline
+## CI/CD Pipeline
 * **Continuous Integration (`.github/workflows/ci.yml`):**
   1. `test-backend`: รัน Flake8 Lint และ Pytest สำหรับ Python Backend
   2. `test-frontend`: รัน PHP Syntax Check และ Lint สำหรับ PHP Frontend

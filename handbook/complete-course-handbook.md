@@ -72,10 +72,10 @@
 
 | วิธีการประเมิน | สัดส่วนคะแนน | CLO1 | CLO2 | CLO3 |
 | :--- | :---: | :---: | :---: | :---: |
-| 1. แบบฝึกหัดและรายงานปฏิบัติการในห้อง Lab (Weekly Hands-on Labs) | **40%** | ✔ | ✔ | ✔ |
-| 2. การทดสอบวัดความรู้/แบบทดสอบปฏิบัติการ (Quizzes & Midterm Lab Test) | **20%** | ✔ | ✔ | |
-| 3. โครงงานปฏิบัติการกลุ่ม (DevOps Capstone Project) | **30%** | ✔ | ✔ | ✔ |
-| 4. การเข้าชั้นเรียนและการมีส่วนร่วม (Class Participation & Professionalism) | **10%** | | ✔ | |
+| 1. แบบฝึกหัดและรายงานปฏิบัติการในห้อง Lab (Weekly Hands-on Labs) | **40%** | [ผ่าน] | [ผ่าน] | [ผ่าน] |
+| 2. การทดสอบวัดความรู้/แบบทดสอบปฏิบัติการ (Quizzes & Midterm Lab Test) | **20%** | [ผ่าน] | [ผ่าน] | |
+| 3. โครงงานปฏิบัติการกลุ่ม (DevOps Capstone Project) | **30%** | [ผ่าน] | [ผ่าน] | [ผ่าน] |
+| 4. การเข้าชั้นเรียนและการมีส่วนร่วม (Class Participation & Professionalism) | **10%** | | [ผ่าน] | |
 | **รวม** | **100%** | | | |
 
 #### เกณฑ์ระดับคะแนน (Grading Criteria)
@@ -112,7 +112,7 @@
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **อธิบายวิวัฒนาการ** ของกระบวนการส่งมอบซอฟต์แวร์ตั้งแต่ Waterfall, Agile จนถึง DevOps ได้อย่างถูกต้อง
 2. **วิเคราะห์ปัญหา "Wall of Confusion"** ที่เกิดขึ้นระหว่างทีม Development และ Operations พร้อมระบุผลกระทบต่อธุรกิจ
@@ -122,33 +122,33 @@
 
 ---
 
-## 📜 2. The Evolution of Software Delivery (วิวัฒนาการของการส่งมอบซอฟต์แวร์)
+## 2. The Evolution of Software Delivery (วิวัฒนาการของการส่งมอบซอฟต์แวร์)
 
 ในอดีต กระบวนการสร้างและส่งมอบซอฟต์แวร์ดำเนินไปด้วยความเชื่องช้าและมีช่องว่างขนาดใหญ่ระหว่างผู้สร้างและผู้ดูแลระบบ:
 
 ```text
 +-----------------------------------------------------------------------------------+
 | 1. Waterfall Era (อดีต): วงจรยาวนาน 6 เดือน - 1 ปี                                  |
-|   [ Requirements ] ➡️ [ Architecture ] ➡️ [ Coding ] ➡️ [ Testing ] ➡️ [ Deploy ] |
+|   [ Requirements ] -> [ Architecture ] -> [ Coding ] -> [ Testing ] -> [ Deploy ] |
 |   * ปัญหา: ปรับเปลี่ยนความต้องการของธุรกิจยาก, พบข้อผิดพลาดช้าตอนส่งงาน             |
 +-----------------------------------------------------------------------------------+
-                                          ⬇️
+                                          ⬇
 +-----------------------------------------------------------------------------------+
 | 2. Agile Era (ยุคเปลี่ยนผ่าน): รอบสั้น 1 - 2 สัปดาห์ (Sprint)                        |
-|   [ Plan & Code ] 🔄 [ Test Feature ] ➡️ 🛑 [ รอส่งมอบขึ้น Production ]            |
+|   [ Plan & Code ]  [ Test Feature ] ->  [ รอส่งมอบขึ้น Production ]            |
 |   * ปัญหา: พัฒนาฟีเจอร์ได้เร็ว แต่ "คอขวดตอนนำขึ้น Server จริงยังเหมือนเดิม"        |
 +-----------------------------------------------------------------------------------+
-                                          ⬇️
+                                          ⬇
 +-----------------------------------------------------------------------------------+
 | 3. DevOps Era (ปัจจุบัน): การส่งมอบแบบต่อเนื่องและอัตโนมัติ (Continuous Delivery)     |
-|   ♾️ [ Plan ➡️ Code ➡️ Build ➡️ Test ➡️ Release ➡️ Deploy ➡️ Operate ➡️ Monitor ]  |
+|    [ Plan -> Code -> Build -> Test -> Release -> Deploy -> Operate -> Monitor ]  |
 |   * หัวใจ: ทลายกำแพงระหว่าง Dev และ Ops ด้วยวัฒนธรรม, ระบบอัตโนมัติ และเครื่องมือวัดผล |
 +-----------------------------------------------------------------------------------+
 ```
 
 ---
 
-## 🧱 3. ปัญหาคลาสสิก: The Wall of Confusion (กำแพงแห่งความสับสน)
+## 3. ปัญหาคลาสสิก: The Wall of Confusion (กำแพงแห่งความสับสน)
 
 สาเหตุหลักที่ทำให้องค์กรไอทียุคเก่าล้มเหลว เกิดจาก **"แรงจูงใจที่ขัดแย้งกัน (Conflicting Goals)"**:
 
@@ -170,13 +170,13 @@
 
 ---
 
-## 💡 4. DevOps Core Principles (หลักการสำคัญของ DevOps)
+## 4. DevOps Core Principles (หลักการสำคัญของ DevOps)
 
 ### 4.1 The Three Ways (หลัก 3 ประการ จาก The Phoenix Project)
 เขียนโดย Gene Kim, Kevin Behr และ George Spafford ซึ่งถือเป็นคัมภีร์หลักของ DevOps:
 
 1. **The First Way: Flow (การไหลของงานจากซ้ายไปขวา)**
-   * เร่งความเร็วในการส่งมอบคุณค่าจาก Development ➡️ Operations ➡️ ลูกค้า
+   * เร่งความเร็วในการส่งมอบคุณค่าจาก Development -> Operations -> ลูกค้า
    * ลดขนาดของงานที่ส่ง (Small Batch Sizes) แทนที่จะทำก้อนใหญ่
    * ขจัดคอขวด (Remove Bottlenecks) และลดการรอคอยในทุกขั้นตอนด้วยระบบอัตโนมัติ
 2. **The Second Way: Feedback Loops (วงจรการป้อนกลับที่รวดเร็วและต่อเนื่อง)**
@@ -208,7 +208,7 @@ DevOps Research and Assessment (DORA ซึ่งปัจจุบันเป�
 
 ---
 
-## 🛠️ 5. ภาพรวม DevOps Toolchain ตลอด 15 สัปดาห์
+## 5. ภาพรวม DevOps Toolchain ตลอด 15 สัปดาห์
 
 ```text
     [ 1. Plan & Code ] ──────> [ 2. Build & Test ] ──────> [ 3. Release & Package ]
@@ -223,7 +223,7 @@ DevOps Research and Assessment (DORA ซึ่งปัจจุบันเป�
 
 ---
 
-## 💻 6. สิ่งที่ต้องติดตั้งสำหรับการเรียน (Prerequisites Checklist)
+## 6. สิ่งที่ต้องติดตั้งสำหรับการเรียน (Prerequisites Checklist)
 เพื่อเตรียมพร้อมสำหรับการทำ Lab ในสัปดาห์นี้และสัปดาห์ถัดไป นิสิตต้องตรวจสอบเครื่องมือดังนี้:
 1. **Git CLI (>= 2.40):** ตรวจสอบด้วย `git --version`
 2. **Docker Desktop หรือ OrbStack:** ตรวจสอบด้วย `docker --version` และ `docker compose version`
@@ -234,7 +234,7 @@ DevOps Research and Assessment (DORA ซึ่งปัจจุบันเป�
 
 ---
 
-## ❓ 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. เพราะเหตุใดคำกล่าวที่ว่า *"DevOps คือตำแหน่งงานหรือทีมใหม่ที่ตั้งขึ้นมาเพื่อ Deploy โค้ด"* จึงไม่ถูกต้องตามหลักการของ DevOps?
 2. การลด Batch Size (เช่น Deploy วันละ 3 ครั้ง แทนที่จะ Deploy เดือนละครั้ง) ช่วยลดความเสี่ยงของระบบในการขึ้น Production ได้อย่างไร?
 3. ใน DORA Metrics หากองค์กรหนึ่งมี Deployment Frequency สูงมาก แต่องค์ประกอบ MTTR (Mean Time to Restore) นานเป็นสัปดาห์ ปัญหาน่าจะเกิดจากกระบวนการใด?
@@ -249,7 +249,7 @@ DevOps Research and Assessment (DORA ซึ่งปัจจุบันเป�
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **อธิบายความแตกต่างเชิงสถาปัตยกรรม** ระหว่าง Centralized VCS (เช่น SVN) และ Distributed VCS (Git) ได้
 2. **เข้าใจโครงสร้างข้อมูลภายในของ Git (Git Internals)**: Blob, Tree, Commit และ Directed Acyclic Graph (DAG)
@@ -259,7 +259,7 @@ DevOps Research and Assessment (DORA ซึ่งปัจจุบันเป�
 
 ---
 
-## 🏛️ 2. Centralized VCS vs Distributed VCS
+## 2. Centralized VCS vs Distributed VCS
 
 ```text
   Centralized VCS (SVN, Perforce)                 Distributed VCS (Git, Mercurial)
@@ -278,7 +278,7 @@ DevOps Research and Assessment (DORA ซึ่งปัจจุบันเป�
 
 ---
 
-## 🧩 3. Git Internals: โครงสร้างข้อมูลภายในของ Git
+## 3. Git Internals: โครงสร้างข้อมูลภายในของ Git
 
 หลายคนมองว่า Git เป็นระบบบันทึกความต่าง (Delta-based) แต่แท้จริงแล้ว **Git มองข้อมูลเป็นภาพถ่ายของระบบไฟล์ (Snapshot Stream)** ผ่านโครงสร้างแบบ **Content-Addressable Key-Value Store**:
 
@@ -313,7 +313,7 @@ DevOps Research and Assessment (DORA ซึ่งปัจจุบันเป�
 
 ---
 
-## 🔄 4. สถาปัตยกรรม 3 ระดับ: The Three States of Git
+## 4. สถาปัตยกรรม 3 ระดับ: The Three States of Git
 
 ก่อนที่การเปลี่ยนแปลงจะกลายเป็นประวัติศาสตร์ถาวรใน Git ข้อมูลจะเคลื่อนที่ผ่าน 3 โซนหลัก:
 
@@ -334,7 +334,7 @@ DevOps Research and Assessment (DORA ซึ่งปัจจุบันเป�
 
 ---
 
-## 💻 5. คำสั่งปฏิบัติการที่สำคัญ & การถอดรหัสการทำงาน
+## 5. คำสั่งปฏิบัติการที่สำคัญ & การถอดรหัสการทำงาน
 
 ### 5.1 การยกเลิกและแก้ไขข้อผิดพลาด (Undo Operations)
 * **ยกเลิกการแก้ไขใน Working Directory (ไฟล์ที่ยังไม่ได้ `git add`):**
@@ -351,12 +351,12 @@ DevOps Research and Assessment (DORA ซึ่งปัจจุบันเป�
   ```
 * **ความแตกต่างระหว่าง `reset` และ `revert`:**
   * `git reset --soft <commit>`: เลื่อน HEAD ย้อนหลัง แต่คงโค้ดไว้ใน Staging Area
-  * `git reset --hard <commit>`: ⚠️ **อันตราย!** ลบการเปลี่ยนแปลงทั้งหมดทิ้งกลับไปที่จุดนั้น
+  * `git reset --hard <commit>`: [ข้อควรระวัง] **อันตราย!** ลบการเปลี่ยนแปลงทั้งหมดทิ้งกลับไปที่จุดนั้น
   * `git revert <commit>`: ปลอดภัยที่สุดสำหรับกิ่งที่ Push ขึ้น Remote แล้ว โดยการสร้าง Commit ใหม่ที่ลบล้างผลลัพธ์ของ Commit เก่า
 
 ---
 
-## 🛡️ 6. Best Practices ในการเขียน `.gitignore`
+## 6. Best Practices ในการเขียน `.gitignore`
 
 ไฟล์ที่ไม่ควร Commit เข้า Git เด็ดขาด:
 1. **Secrets & Environment Variables:** `.env`, `*.pem`, `id_rsa`, `service-account-key.json`
@@ -392,7 +392,7 @@ Thumbs.db
 
 ---
 
-## ❓ 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. ทำไม Git ถึงสามารถบอกได้ว่าไฟล์สองไฟล์มีเนื้อหาเหมือนกันทุกประการ แม้ว่าจะตั้งชื่อไฟล์ต่างกันและอยู่คนละโฟลเดอร์?
 2. หากคุณเผลอ Commit ไฟล์ Secret (`api-key.txt`) แล้วทำการลบไฟล์นั้นใน Commit ถัดไป ข้อมูล Secret นั้นปลอดภัยจริงหรือไม่ และเพราะเหตุใด?
 3. อธิบายความแตกต่างของผลลัพธ์ระหว่างคำสั่ง `git diff` ธรรมดา กับ `git diff --staged`
@@ -407,7 +407,7 @@ Thumbs.db
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **เข้าใจกลไกของ Git Branch:** อธิบายได้ว่าแท้จริงแล้ว Branch ใน Git เป็นเพียงตัวชี้ (41-byte pointer) ไม่ใช่การก๊อปปี้ไฟล์
 2. **เปรียบเทียบกลยุทธ์การแตกกิ่ง (Branching Strategies):** ระหว่าง Git Flow, GitHub Flow และ Trunk-based Development พร้อมเลือกใช้ให้เหมาะกับบริบท
@@ -417,7 +417,7 @@ Thumbs.db
 
 ---
 
-## 🌿 2. Anatomy of a Git Branch (เบื้องหลังกลไกของ Branch)
+## 2. Anatomy of a Git Branch (เบื้องหลังกลไกของ Branch)
 
 ในระบบ VCS ยุคเก่า การแตก Branch คือการก๊อปปี้โฟลเดอร์โปรเจกต์ทั้งหมด (หนักและช้า) 
 แต่ใน Git **Branch เป็นเพียงไฟล์ Text ขนาด 41 bytes** ใน `.git/refs/heads/<branch-name>` ที่เก็บค่า Commit SHA-1 40 ตัวอักษรบวกกับ newline 1 ตัว:
@@ -439,7 +439,7 @@ Thumbs.db
 
 ---
 
-## 🚦 3. Branching Strategies Comparison (เปรียบเทียบกลยุทธ์การแตกกิ่ง)
+## 3. Branching Strategies Comparison (เปรียบเทียบกลยุทธ์การแตกกิ่ง)
 
 ```text
 1. Git Flow (แบบดั้งเดิม: เหมาะกับซอฟต์แวร์ที่ปล่อยเป็นรอบเวอร์ชัน เช่น Mobile App / Desktop Software)
@@ -458,12 +458,12 @@ Thumbs.db
 | กลยุทธ์ (Strategy) | วงจรชีวิตของ Branch | ข้อดี | ข้อจำกัด |
 | :--- | :--- | :--- | :--- |
 | **Git Flow** | ยาวนาน (สัปดาห์/เดือน) มีกิ่ง `develop`, `release`, `hotfix` | ควบคุม Release แน่นหนา | เกิด Merge Hell บ่อย, ไม่เอื้อต่อการทำ Continuous Delivery |
-| **GitHub Flow** | สั้น (แตกจาก `main` ➡️ ทำเสร็จเปิด PR ➡️ Merge เข้า `main`) | เรียบง่าย ไม่ซับซ้อน | ต้องมี Automated Tests (CI) ที่เข้มแข็งมาก |
+| **GitHub Flow** | สั้น (แตกจาก `main` -> ทำเสร็จเปิด PR -> Merge เข้า `main`) | เรียบง่าย ไม่ซับซ้อน | ต้องมี Automated Tests (CI) ที่เข้มแข็งมาก |
 | **Trunk-Based Development** | สั้นมาก (ชั่วโมง/วันเดียว) ทุกคน Merge เข้ากิ่งหลักบ่อยๆ | ป้องกัน Merge Conflicts, ส่งมอบคุณค่าได้เร็วที่สุด | ต้องใช้ Feature Flags ควบคุมการเปิดปิดฟีเจอร์ที่ยังไม่เสร็จ |
 
 ---
 
-## 🔀 4. Merge vs Rebase (การรวมกิ่งโค้ด)
+## 4. Merge vs Rebase (การรวมกิ่งโค้ด)
 
 ```text
 สถานการณ์เริ่มต้น:
@@ -481,12 +481,12 @@ Thumbs.db
 
 2. git rebase main (ย้ายฐานของ feature ไปต่อท้าย main ให้ประวัติเป็นเส้นตรง):
    C1 ─── C2 ─── C5 ─── C3' ─── C4' (feature)
-   • ข้อควรระวัง: ⚠️ ห้าม Rebase กิ่งสาธารณะ (Public/Shared Branch) ที่ผู้อื่นใช้งานร่วมกันเด็ดขาด!
+   • ข้อควรระวัง: [ข้อควรระวัง] ห้าม Rebase กิ่งสาธารณะ (Public/Shared Branch) ที่ผู้อื่นใช้งานร่วมกันเด็ดขาด!
 ```
 
 ---
 
-## 💥 5. การรับมือและแก้ไข Merge Conflicts
+## 5. การรับมือและแก้ไข Merge Conflicts
 
 Merge Conflict จะเกิดขึ้นเมื่อ **สองกิ่งมีการแก้ไข "ไฟล์เดียวกันในบรรทัดเดียวกัน"**:
 
@@ -512,7 +512,7 @@ def get_user_status(user_id):
 
 ---
 
-## ✍️ 6. Conventional Commits มาตรฐานการเขียน Commit Message
+## 6. Conventional Commits มาตรฐานการเขียน Commit Message
 
 การเขียนข้อความ Commit ที่เป็นมาตรฐานช่วยให้สร้าง Changelog อัตโนมัติและอ่านประวัติได้ง่าย:
 
@@ -534,7 +534,7 @@ def get_user_status(user_id):
 
 ---
 
-## ❓ 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. เพราะเหตุใดทีมที่ใช้แนวทาง DevOps สมัยใหม่จึงพยายามหลีกเลี่ยงการมี Long-lived Feature Branches (กิ่งที่เปิดค้างไว้นานนับเดือน)?
 2. หากคุณต้องการรวมโค้ดจากกิ่ง `feature` เข้า `main` โดยอยากให้ Git History เรียงต่อกันเป็นเส้นตรงสวยงาม ควรเลือกใช้คำสั่งใด และมีข้อควรระวังอย่างไร?
 3. ใน GitHub การตั้งค่า "Branch Protection Rules" ให้กับกิ่ง `main` ช่วยลดความเสี่ยงในการส่งมอบซอฟต์แวร์ได้อย่างไรบ้าง?
@@ -549,7 +549,7 @@ def get_user_status(user_id):
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **อธิบายความแตกต่างเชิงสถาปัตยกรรม** ระหว่าง Virtual Machines (Hypervisor) และ Containers (Shared OS Kernel) ได้อย่างลึกซึ้ง
 2. **เข้าใจกลไกเบื้องหลังของ Linux Kernel:** Namespaces (การแยกมุมมองของ Process) และ Control Groups (cgroups: การจำกัดทรัพยากร)
@@ -559,7 +559,7 @@ def get_user_status(user_id):
 
 ---
 
-## 🏗️ 2. Virtual Machines vs Containers
+## 2. Virtual Machines vs Containers
 
 ```text
        Virtual Machines (Heavyweight)                    Containers (Lightweight)
@@ -587,7 +587,7 @@ def get_user_status(user_id):
 
 ---
 
-## 🐧 3. เบื้องหลังความลับของ Linux: อะไรทำให้เกิด Container?
+## 3. เบื้องหลังความลับของ Linux: อะไรทำให้เกิด Container?
 
 Container ไม่ใช่ "กล่องจำลองฮาร์ดแวร์" แต่คือ **"Process ปกติบน Linux ที่ถูกสวมแว่นตาพิเศษและถูกจำกัดขอบเขต"** ผ่าน 2 กลไกหลักของ Linux Kernel:
 
@@ -608,13 +608,13 @@ cgroups ทำหน้าที่ควบคุมและจำกัดก
 
 ---
 
-## 🗂️ 4. Image Layers & Union File System (OverlayFS)
+## 4. Image Layers & Union File System (OverlayFS)
 
 Docker Image ประกอบด้วย **Read-Only Layers ซ้อนกันเป็นชั้นๆ**:
 
 ```text
   +-------------------------------------------------------------+
-  | [Container Layer] Read-Write Layer (ชั่วคราว: หายไปเมื่อลบ Container)| ⬅️ เขียนตรงนี้
+  | [Container Layer] Read-Write Layer (ชั่วคราว: หายไปเมื่อลบ Container)| ⬅ เขียนตรงนี้
   +-------------------------------------------------------------+
   | [Image Layer 4] CMD ["uvicorn", "main:app", ...]  (Read-Only)|
   | [Image Layer 3] COPY . /app                       (Read-Only)|
@@ -628,7 +628,7 @@ Docker Image ประกอบด้วย **Read-Only Layers ซ้อนก�
 
 ---
 
-## 📄 5. เจาะลึกคำสั่งใน Dockerfile & Best Practices
+## 5. เจาะลึกคำสั่งใน Dockerfile & Best Practices
 
 ### 5.1 เปรียบเทียบคำสั่งที่คนสับสนบ่อย:
 * **`COPY` vs `ADD`:** 
@@ -683,7 +683,7 @@ CMD ["python", "-m", "uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "
 
 ---
 
-## ❓ 6. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 6. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. ทำไมการวางคำสั่ง `COPY requirements.txt .` และ `RUN pip install ...` ไว้ก่อนคำสั่ง `COPY src/ .` ใน Dockerfile ถึงช่วยประหยัดเวลาในการ Build ได้มหาศาล?
 2. หากสั่งรันโปรแกรมใน Container โดยไม่ระบุ `USER` ใดๆ โปรแกรมนั้นจะรันด้วยสิทธิ์อะไร และมีความเสี่ยงด้าน Security อย่างไร?
 3. อธิบายความสัมพันธ์และหน้าที่ของ `dockerd`, `containerd`, และ `runc` ในสถาปัตยกรรมของ Docker Engine ยุคใหม่
@@ -698,7 +698,7 @@ CMD ["python", "-m", "uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **เข้าใจสถาปัตยกรรม Multi-Tier System:** การประกอบร่างระหว่าง Web/API, Database (PostgreSQL) และ In-memory Cache (Redis)
 2. **เข้าใจกลไก Docker Networking & Service Discovery:** การทำงานของ Internal DNS ภายใน User-Defined Bridge Network
@@ -708,7 +708,7 @@ CMD ["python", "-m", "uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "
 
 ---
 
-## 🌐 2. Multi-Tier Architecture & Docker Networking
+## 2. Multi-Tier Architecture & Docker Networking
 
 เมื่อแอปพลิเคชันมีความซับซ้อน เราไม่ควรยัดทุกอย่างลงใน Container เดียว (Single Container Anti-Pattern) แต่ควรแยกหน้าที่ตามหลัก **Single Responsibility Principle**:
 
@@ -737,7 +737,7 @@ CMD ["python", "-m", "uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "
 
 ---
 
-## 💾 3. Data Persistence: Named Volumes vs Bind Mounts
+## 3. Data Persistence: Named Volumes vs Bind Mounts
 
 Container โดยธรรมชาติเป็น **Stateless & Ephemeral** (ข้อมูลใน Container Layer จะหายไปทันทีเมื่อสั่งลบ Container) จึงต้องใช้ระบบ Mount ภายนอก:
 
@@ -753,7 +753,7 @@ Container โดยธรรมชาติเป็น **Stateless & Ephemeral*
 
 ---
 
-## ⏱️ 4. การจัดการ Startup Dependency & Healthchecks
+## 4. การจัดการ Startup Dependency & Healthchecks
 
 ปัญหาคลาสสิกของ Docker Compose คือ: **"API สตาร์ตเร็วกว่า Database ทำให้ API พัง (Crash-loop) เพราะต่อฐานข้อมูลไม่ติด"**
 
@@ -782,12 +782,12 @@ services:
       - "8080:8000"
     depends_on:
       db:
-        condition: service_healthy  # 🌟 รอจนกระทั่ง db ผ่าน Healthcheck ก่อนจึงจะเริ่มรัน api!
+        condition: service_healthy  #  รอจนกระทั่ง db ผ่าน Healthcheck ก่อนจึงจะเริ่มรัน api!
 ```
 
 ---
 
-## 💻 5. โครงสร้างไฟล์ `docker-compose.yml` สมบูรณ์
+## 5. โครงสร้างไฟล์ `docker-compose.yml` สมบูรณ์
 
 ```yaml
 version: '3.8'
@@ -842,7 +842,7 @@ networks:
 
 ---
 
-## 🛠️ 6. คำสั่ง Docker Compose ที่ใช้ในชีวิตจริง
+## 6. คำสั่ง Docker Compose ที่ใช้ในชีวิตจริง
 
 | คำสั่ง | คำอธิบาย |
 | :--- | :--- |
@@ -855,7 +855,7 @@ networks:
 
 ---
 
-## ❓ 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. ทำไมเราจึงไม่ควรระบุ `ports: - "5432:5432"` ให้กับ Service ฐานข้อมูล หากมีเพียง Service ภายใน Network เดียวกันเท่านั้นที่ต้องเชื่อมต่อกับมัน?
 2. อธิบายความแตกต่างระหว่างคำสั่ง `docker compose down` ธรรมดา กับ `docker compose down -v`?
 3. หาก Service A และ Service B อยู่ในไฟล์ `docker-compose.yml` เดียวกัน แต่อยู่คนละ `networks` ที่ไม่มีจุดเชื่อมกัน ทั้งสอง Service จะสามารถสื่อสารกันผ่าน Service Name ได้หรือไม่?
@@ -870,7 +870,7 @@ networks:
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **เข้าใจหลักการและวงจรชีวิตของ Continuous Integration (CI):** การรวมโค้ดบ่อยๆ ร่วมกับการทดสอบและตรวจคุณภาพอัตโนมัติ
 2. **เข้าใจโครงสร้างสถาปัตยกรรมของ GitHub Actions:** Workflows, Events, Jobs, Steps, Actions และ Runners
@@ -881,7 +881,7 @@ networks:
 
 ---
 
-## 🔄 2. Continuous Integration (CI) Philosophy
+## 2. Continuous Integration (CI) Philosophy
 
 Continuous Integration ไม่ใช่แค่ "การเขียนสคริปต์รันเทส" แต่เป็น **"วินัยในการพัฒนาซอฟต์แวร์"** ที่สมาชิกในทีมผสานโค้ดเข้าสู่กิ่งหลัก (Trunk/Main) วันละหลายครั้ง โดยทุกการรวมโค้ดจะถูกตรวจสอบด้วยระบบอัตโนมัติทันที:
 
@@ -895,27 +895,27 @@ Continuous Integration ไม่ใช่แค่ "การเขียนส�
   +─────────────────────────────────────────────────────────────+
   |              GitHub Actions CI Pipeline Runner              |
   |                                                             |
-  |  1. Checkout Code ➡️ 2. Setup Runtime ➡️ 3. Cache Restore   |
+  |  1. Checkout Code -> 2. Setup Runtime -> 3. Cache Restore   |
   |                                                             |
   |  4. Code Quality Check (Lint & Format Check: flake8)        |
-  |      ├─ ❌ Fail? ──> แจ้งเตือน Developer ทันที (Block PR)   |
-  |      └─ ✅ Pass                                             |
+  |      ├─ [ไม่ผ่าน] Fail? ──> แจ้งเตือน Developer ทันที (Block PR)   |
+  |      └─ [ผ่าน] Pass                                             |
   |                                                             |
   |  5. Run Automated Tests (pytest with Test Coverage)         |
-  |      ├─ ❌ Fail? ──> Fail Fast! บันทึก Error Log            |
-  |      └─ ✅ Pass                                             |
+  |      ├─ [ไม่ผ่าน] Fail? ──> Fail Fast! บันทึก Error Log            |
+  |      └─ [ผ่าน] Pass                                             |
   |                                                             |
   |  6. Build Test (Container Build Verification)               |
   |                                                             |
   +─────────────────────────────────────────────────────────────+
-        │ Status Check: SUCCESS ✅
+        │ Status Check: SUCCESS [ผ่าน]
         ▼
   [ Allow Merge to Main Branch & Ready for Deployment ]
 ```
 
 ---
 
-## 🏛️ 3. สถาปัตยกรรมของ GitHub Actions (Anatomy of GitHub Actions)
+## 3. สถาปัตยกรรมของ GitHub Actions (Anatomy of GitHub Actions)
 
 ```text
   +-----------------------------------------------------------------------------------+
@@ -944,7 +944,7 @@ Continuous Integration ไม่ใช่แค่ "การเขียนส�
 
 ---
 
-## ⚡ 4. เคล็ดลับการเพิ่มความเร็ว: Matrix Builds & Caching
+## 4. เคล็ดลับการเพิ่มความเร็ว: Matrix Builds & Caching
 
 ### 4.1 Dependency Caching
 โดยปกติ Runner จะเป็นเครื่องใหม่เอี่ยมทุกครั้ง ทำให้ต้องดาวน์โหลด `pip install` ใหม่หมดทุกรอบ ซึ่งเสียเวลา การเปิดใช้ Cache จะช่วยจำและโหลดไลบรารีเก่ามาใช้ทันที:
@@ -953,7 +953,7 @@ Continuous Integration ไม่ใช่แค่ "การเขียนส�
   uses: actions/setup-python@v5
   with:
     python-version: "3.11"
-    cache: "pip" # 🌟 แคชโฟลเดอร์ pip ตาม hash ของ requirements.txt อัตโนมัติ!
+    cache: "pip" #  แคชโฟลเดอร์ pip ตาม hash ของ requirements.txt อัตโนมัติ!
 ```
 
 ### 4.2 Matrix Strategy (การทดสอบแบบหลายเวอร์ชันพร้อมกัน)
@@ -974,7 +974,7 @@ jobs:
 
 ---
 
-## 💻 5. ตัวอย่างไฟล์ CI Workflow สมบูรณ์ (`.github/workflows/ci.yml`)
+## 5. ตัวอย่างไฟล์ CI Workflow สมบูรณ์ (`.github/workflows/ci.yml`)
 
 ```yaml
 name: Continuous Integration (CI)
@@ -1025,12 +1025,12 @@ jobs:
 
 ---
 
-## 🛡️ 6. การบังคับใช้ Branch Protection Rules
+## 6. การบังคับใช้ Branch Protection Rules
 
 การมี CI จะไร้ประโยชน์ทันทีหากนักพัฒนายังสามารถกด `git push origin main` ข้ามการทดสอบได้:
 
 ### Checklist การตั้งค่าบน GitHub:
-1. ไปที่ **Settings ➡️ Branches ➡️ Add branch protection rule**
+1. ไปที่ **Settings -> Branches -> Add branch protection rule**
 2. ระบุ Branch pattern: `main`
 3. ติ๊กถูกที่:
    * **`[x] Require a pull request before merging`** (ห้าม Push เข้า main ตรงๆ)
@@ -1040,7 +1040,7 @@ jobs:
 
 ---
 
-## ❓ 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. เพราะเหตุใดแต่ละ Job ใน GitHub Actions ถึงไม่สามารถแชร์ไฟล์ที่สร้างขึ้นระหว่างกันผ่านระบบไฟล์ในเครื่องได้โดยตรง (ทำไมต้องใช้ `actions/upload-artifact`)?
 2. หากมี Pull Request เปิดเข้ามา แล้วขั้นตอน Linting ผ่าน แต่ Unit Test พังไป 1 เคส ระบบจะอนุญาตให้ Merge โค้ดได้หรือไม่ หากตั้ง Branch Protection ไว้?
 3. Event `on: push` กับ `on: pull_request` ทำงานแตกต่างกันอย่างไรในมุมมองของการทดสอบโค้ดก่อนการรวมกิ่ง?
@@ -1055,7 +1055,7 @@ jobs:
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **เข้าใจบทบาทของ Container Registry:** เปรียบเทียบระหว่าง Docker Hub, GitHub Container Registry (GHCR) และ Google Artifact Registry (GAR)
 2. **เข้าใจกลไกการยืนยันตัวตนแบบปลอดภัย:** การใช้ `GITHUB_TOKEN` อัตโนมัติใน GitHub Actions โดยไม่ต้องใช้รหัสผ่านส่วนตัว
@@ -1065,7 +1065,7 @@ jobs:
 
 ---
 
-## 📦 2. Container Registries Comparison
+## 2. Container Registries Comparison
 
 Container Registry คือคลังจัดเก็บและแจกจ่าย OCI Container Images:
 
@@ -1091,7 +1091,7 @@ Container Registry คือคลังจัดเก็บและแจก�
 
 ---
 
-## 🏷️ 3. กลยุทธ์การตั้ง Image Tag (Tagging Strategy)
+## 3. กลยุทธ์การตั้ง Image Tag (Tagging Strategy)
 
 หนึ่งในข้อผิดพลาดร้ายแรงที่สุดในวงการ DevOps คือการใช้ **`:latest`** บนระบบ Production!
 
@@ -1114,11 +1114,11 @@ Container Registry คือคลังจัดเก็บและแจก�
 
 ---
 
-## 💻 4. Docker Buildx & Multi-Platform Architecture
+## 4. Docker Buildx & Multi-Platform Architecture
 
 ปัจจุบัน Developer มักใช้เครื่อง Apple Silicon (ชิป ARM64 เช่น M1/M2/M3) แต่เซิร์ฟเวอร์บน Cloud ส่วนใหญ่เป็นชิป Intel/AMD (x86_64 หรือ AMD64)
 
-> ⚠️ หาก Build บนชิป Apple Silicon แล้ว Push ขึ้น Cloud ตรงๆ Server อาจจะรันไม่ขึ้นและฟ้อง Error: **`exec /bin/sh: exec format error`**
+> [ข้อควรระวัง] หาก Build บนชิป Apple Silicon แล้ว Push ขึ้น Cloud ตรงๆ Server อาจจะรันไม่ขึ้นและฟ้อง Error: **`exec /bin/sh: exec format error`**
 
 **ทางแก้:** ใช้ **Docker Buildx** ร่วมกับ QEMU เพื่อ Build ให้รองรับทั้งสองสถาปัตยกรรมพร้อมกัน:
 ```yaml
@@ -1138,7 +1138,7 @@ Container Registry คือคลังจัดเก็บและแจก�
 
 ---
 
-## 🚀 5. ตัวอย่าง Workflow การ Build & Push ขึ้น GHCR
+## 5. ตัวอย่าง Workflow การ Build & Push ขึ้น GHCR
 
 ```yaml
 name: Build and Push to GHCR
@@ -1193,7 +1193,7 @@ jobs:
 
 ---
 
-## ❓ 6. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 6. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. เพราะเหตุใดการใช้ `secrets.GITHUB_TOKEN` ในการ Login เข้า GHCR จึงปลอดภัยกว่าการสร้าง Personal Access Token (PAT) มาใส่เป็น Secret ด้วยตนเอง?
 2. หากคุณต้องการให้ทีม Operations สามารถ Rollback ระบบกลับไปยังเวอร์ชันก่อนหน้าได้ทันทีเมื่อเกิดเหตุฉุกเฉิน คุณควรเลือกใช้ Image Tag รูปแบบใด?
 3. Docker Build Cache ชนิด `type=gha` (GitHub Actions Cache) ช่วยแก้ปัญหาความเร็วในการรัน `docker build` บน Cloud Runner ได้อย่างไร?
@@ -1208,7 +1208,7 @@ jobs:
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **เข้าใจแนวคิด Serverless Containers:** เปรียบเทียบข้อดี-ข้อจำกัดระหว่าง Virtual Machines (Compute Engine), Kubernetes (GKE) และ Serverless (Cloud Run)
 2. **เข้าใจสถาปัตยกรรมภายในของ Google Cloud Run:** Revisions, Traffic Splitting, Auto-scaling (Scale to Zero) และ Concurrency
@@ -1218,16 +1218,16 @@ jobs:
 
 ---
 
-## ☁️ 2. Serverless Containers Paradigm (ทำไมต้อง Cloud Run?)
+## 2. Serverless Containers Paradigm (ทำไมต้อง Cloud Run?)
 
 ในการรัน Container บน Public Cloud (GCP) เรามี 3 ตัวเลือกหลัก:
 
 ```text
   [ Compute Engine (IaaS) ] ──> ต้องดูแล OS เอง, Patch เอง, สเกลช้า (นาที), จ่ายเงิน 24/7
-            ⬇️
+            ⬇
   [ Google Kubernetes Engine ] ──> ยืดหยุ่นสูงสุด, ควบคุมได้ทุกอย่าง, แต่ต้องบริหาร Cluster ซับซ้อน
-            ⬇️
-  [ Google Cloud Run (Serverless) ] 🌟 จุดสมดุลของ DevOps ยุคใหม่!
+            ⬇
+  [ Google Cloud Run (Serverless) ]  จุดสมดุลของ DevOps ยุคใหม่!
      • ดูแลแค่ Container Image อย่างเดียว (No Infrastructure to manage)
      • สเกลอัตโนมัติจาก 0 ไปถึง 1,000 instances ได้ในเสี้ยววินาที
      • คิดเงินเป็นมิลลิวินาทีตามการใช้งานจริง (ถ้าไม่มีคนเข้าเว็บ = ค่าบริการเป็น 0 บาท)
@@ -1236,7 +1236,7 @@ jobs:
 
 ---
 
-## ⚙️ 3. Container Runtime Contract (ข้อกำหนดของ Cloud Run)
+## 3. Container Runtime Contract (ข้อกำหนดของ Cloud Run)
 
 เพื่อให้ Container ของเราสามารถรันบน Cloud Run ได้อย่างราบรื่น แอปพลิเคชันต้องปฏิบัติตามข้อตกลงพื้นฐานดังนี้:
 
@@ -1255,7 +1255,7 @@ jobs:
 
 ---
 
-## 🚦 4. Revisions & Traffic Splitting (พลังของการทดสอบบน Cloud)
+## 4. Revisions & Traffic Splitting (พลังของการทดสอบบน Cloud)
 
 ทุกครั้งที่เรา Deploy Container ใหม่ Cloud Run จะสร้าง **Revision** ตัวใหม่ให้อัตโนมัติ โดยไม่ทำลาย Revision เก่า:
 
@@ -1278,7 +1278,7 @@ jobs:
 
 ---
 
-## 💻 5. คำสั่งการ Deploy ด้วย `gcloud` CLI
+## 5. คำสั่งการ Deploy ด้วย `gcloud` CLI
 
 ```bash
 # 1. ยืนยันตัวตนและตั้งค่าโปรเจกต์
@@ -1300,7 +1300,7 @@ gcloud run deploy devops-sample-api \
 
 ---
 
-## ❓ 6. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 6. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. Concurrency ใน Cloud Run (เช่น default คือ 80 requests ต่อ instance) แตกต่างจากการทำงานของ AWS Lambda ที่มี Concurrency เป็น 1 อย่างไร?
 2. อาการ "Cold Start" บน Cloud Run คืออะไร มีสาเหตุมาจากอะไร และเราสามารถตั้งค่าเพื่อบรรเทาปัญหานี้ได้อย่างไร?
 3. ทำไมเราจึงไม่ควรเขียนไฟล์ที่ผู้ใช้อัปโหลด (เช่น ไฟล์รูปภาพโปรไฟล์) ลงในโฟลเดอร์ของ Container บน Cloud Run โดยตรง?
@@ -1315,43 +1315,43 @@ gcloud run deploy devops-sample-api \
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **แยกแยะความแตกต่างระหว่าง Continuous Delivery และ Continuous Deployment ได้อย่างถูกต้อง**
 2. **เข้าใจวิวัฒนาการของการยืนยันตัวตนกับ Cloud Provider:** เปรียบเทียบความเสี่ยงของ Service Account Keys กับมาตรฐาน **Workload Identity Federation (OIDC - Keyless Authentication)**
-3. **ออกแบบและเขียน End-to-End CI/CD Pipeline:** เชื่อมต่อตั้งแต่การ Commit โค้ด ➡️ Test ➡️ Build Container ➡️ Deploy ขึ้น Google Cloud Run อัตโนมัติ
+3. **ออกแบบและเขียน End-to-End CI/CD Pipeline:** เชื่อมต่อตั้งแต่การ Commit โค้ด -> Test -> Build Container -> Deploy ขึ้น Google Cloud Run อัตโนมัติ
 4. **ทำความเข้าใจกลยุทธ์การปล่อยซอฟต์แวร์:** Rolling Update, Blue-Green Deployment, และ Canary Releases
 5. **สร้างระบบ Automated Smoke Test & Rollback** เพื่อป้องกันไม่ให้โค้ดที่มีบั๊กส่งผลกระทบต่อผู้ใช้งานจริง
 
 ---
 
-## 🚀 2. Continuous Delivery vs Continuous Deployment
+## 2. Continuous Delivery vs Continuous Deployment
 
 ```text
   Continuous Integration (CI):
-  [ Code ] ──> [ Build ] ──> [ Automated Test ]  ✅ ผ่านการตรวจสอบคุณภาพ
+  [ Code ] ──> [ Build ] ──> [ Automated Test ]  [ผ่าน] ผ่านการตรวจสอบคุณภาพ
 
   Continuous Delivery (CD แบบที่ 1):
-  [ Test ] ──> [ Release to Staging ] ──> 🛑 [ Manual Approval by Lead/PO ] ──> [ Deploy to Prod ]
+  [ Test ] ──> [ Release to Staging ] ──>  [ Manual Approval by Lead/PO ] ──> [ Deploy to Prod ]
   • มีจุดตรวจและอนุมัติโดยมนุษย์ก่อนขึ้น Production จริง
 
   Continuous Deployment (CD แบบที่ 2 - DevOps ขั้นสูงสุด):
-  [ Test ] ──> [ Automated Release ] ──> 🚀 [ Deploy Directly to Production ]
+  [ Test ] ──> [ Automated Release ] ──>  [ Deploy Directly to Production ]
   • ไม่มีมนุษย์เข้ามากดปุ่ม เมื่อเทสผ่านทุกด่าน โค้ดจะขึ้น Production อัตโนมัติในไม่กี่นาที
 ```
 
 ---
 
-## 🔐 3. ความปลอดภัยในการเชื่อมต่อ: ทำไมต้องเลิกใช้ Service Account Key?
+## 3. ความปลอดภัยในการเชื่อมต่อ: ทำไมต้องเลิกใช้ Service Account Key?
 
 ในอดีต Developer มักสร้าง **Service Account JSON Key** แล้วนำเนื้อหาไปวางใน GitHub Secrets:
 
 ```text
-  ❌ วิธีเก่า (Long-Lived Key Risk):
+  [ไม่ผ่าน] วิธีเก่า (Long-Lived Key Risk):
   [ Google Cloud ] ──(สร้าง JSON Key)──> ดาวน์โหลดลงเครื่อง ──> แปะใน GitHub Secrets
   • เสี่ยงมาก! หาก Key หลุด จะไม่มีวันหมดอายุจนกว่าจะมีคนไปลบ, หมุนเวียนคีย์ (Rotation) ยาก
 
-  ✅ วิธีใหม่ตามมาตรฐานสากล (Workload Identity Federation / Keyless OIDC):
+  [ผ่าน] วิธีใหม่ตามมาตรฐานสากล (Workload Identity Federation / Keyless OIDC):
   [ GitHub Actions ] ══════( ขอ OIDC Token ชั่วคราว )══════> [ Google Cloud STS ]
            │                                                        │
            └──────── ตรวจสอบสิทธิ์ Repo & Branch เฉพาะตัว ────────────┘
@@ -1360,7 +1360,7 @@ gcloud run deploy devops-sample-api \
 
 ---
 
-## 💻 4. ตัวอย่างไฟล์ Full-Pipeline: CI/CD สู่ Google Cloud Run
+## 4. ตัวอย่างไฟล์ Full-Pipeline: CI/CD สู่ Google Cloud Run
 
 ```yaml
 name: Deploy to Google Cloud Run
@@ -1390,7 +1390,7 @@ jobs:
 
   deploy:
     name: 2. CD to Production
-    needs: test  # 🌟 ต้องผ่าน Test ก่อนเท่านั้นจึงจะเริ่ม Deploy!
+    needs: test  #  ต้องผ่าน Test ก่อนเท่านั้นจึงจะเริ่ม Deploy!
     runs-on: ubuntu-latest
     steps:
       - name: 1. Checkout Code
@@ -1427,7 +1427,7 @@ jobs:
 
 ---
 
-## 🛡️ 5. Deployment Strategies (กลยุทธ์การปล่อยซอฟต์แวร์)
+## 5. Deployment Strategies (กลยุทธ์การปล่อยซอฟต์แวร์)
 
 ```text
 1. Blue-Green Deployment:
@@ -1437,15 +1437,15 @@ jobs:
 
 2. Canary Releases:
    • ทยอยปล่อยให้ผู้ใช้กลุ่มเล็กๆ (เช่น 5% หรือ 10%) ก่อน เพื่อดู Error Rate บน Production
-   • ถ้าไม่มีปัญหา จึงค่อยเพิ่มเป็น 25% ➡️ 50% ➡️ 100%
+   • ถ้าไม่มีปัญหา จึงค่อยเพิ่มเป็น 25% -> 50% -> 100%
 
 3. Rolling Updates:
-   • ทยอยแทนที่ Container ทีละตัว (1 ใน 4 ➡️ 2 ใน 4 ➡️ ครบ 100%)
+   • ทยอยแทนที่ Container ทีละตัว (1 ใน 4 -> 2 ใน 4 -> ครบ 100%)
 ```
 
 ---
 
-## ❓ 6. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 6. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. เพราะเหตุใดขั้นตอน Smoke Test หลังการ Deploy จึงจำเป็น แม้ว่าโค้ดจะผ่าน Unit Test ในช่วง CI มาอย่างสมบูรณ์แล้วก็ตาม?
 2. อธิบายหลักการทำงานของ Canary Release และยกตัวอย่างสถานการณ์ที่กลยุทธ์นี้ช่วยป้องกันหายนะของระบบได้อย่างชัดเจน
 3. หากขั้นตอน Post-deployment Smoke Test พบข้อผิดพลาด ระบบ CI/CD ที่ดีควรมีกลไกตอบสนองอย่างไรโดยอัตโนมัติ?
@@ -1460,7 +1460,7 @@ jobs:
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **เข้าใจปรัชญาของ Infrastructure as Code (IaC):** การจัดการคลาวด์และเน็ตเวิร์กเสมือนโค้ดโปรแกรม (Version Control, Reviewable, Reproducible)
 2. **เปรียบเทียบแนวคิด Declarative (สิ่งที่ต้องการ) vs Imperative (ขั้นตอนคำสั่ง)**
@@ -1470,17 +1470,17 @@ jobs:
 
 ---
 
-## 🏗️ 2. ทำไมต้องใช้ Infrastructure as Code (IaC)?
+## 2. ทำไมต้องใช้ Infrastructure as Code (IaC)?
 
 ในอดีต การสร้าง Server, Database, หรือ Firewall บน Cloud ทำผ่านการคลิกหน้าเว็บคอนโซล (ClickOps):
 
 ```text
-  ❌ ปัญหาของ ClickOps (สร้างด้วยการคลิก):
+  [ไม่ผ่าน] ปัญหาของ ClickOps (สร้างด้วยการคลิก):
   • จดจำไม่ได้ว่าใครกดเปิดอะไรไว้บ้าง (Human Error สูง)
   • ไม่สามารถทำซ้ำได้ (จะเปิด Dev, Staging, Prod ให้เหมือนกันเป๊ะๆ ทำได้ยากมาก)
   • เกิดอาการ "Configuration Drift" (การตั้งค่าเพี้ยนไปจากเดิมโดยไม่มีประวัติบันทึก)
 
-  ✅ ข้อดีของ Infrastructure as Code (Terraform):
+  [ผ่าน] ข้อดีของ Infrastructure as Code (Terraform):
   • สเปกต์ของคลาวด์อยู่ในไฟล์ Text (.tf) บันทึกเข้า Git ตรวจสอบย้อนหลังได้
   • ทำซ้ำได้ 100% (สร้าง Environment ใหม่ทั้งชุดได้ใน 1 นาที)
   • ทำลายและสร้างใหม่ได้ตามต้องการ ประหยัดค่าใช้จ่าย
@@ -1488,11 +1488,11 @@ jobs:
 
 ---
 
-## 📋 3. Declarative vs Imperative Approach
+## 3. Declarative vs Imperative Approach
 
 ```text
 1. Imperative (สไตล์ Shell Script / gcloud CLI): "บอกวิธีทำทีละสเต็ป"
-   • "สร้าง VM ขึ้นมา 1 ตัว ➡️ ตรวจสอบว่าเสร็จไหม ➡️ เปิด Port 80 ➡️ ถ้ามีอยู่แล้วให้ข้าม"
+   • "สร้าง VM ขึ้นมา 1 ตัว -> ตรวจสอบว่าเสร็จไหม -> เปิด Port 80 -> ถ้ามีอยู่แล้วให้ข้าม"
    • ปัญหา: เขียนยาก ต้องดักเงื่อนไข if-else มากมายเพื่อไม่ให้สร้างซ้ำ
 
 2. Declarative (สไตล์ Terraform / HCL): "บอกผลลัพธ์สุดท้ายที่ต้องการ (Desired State)"
@@ -1502,7 +1502,7 @@ jobs:
 
 ---
 
-## 🗂️ 4. หัวใจสำคัญ: The Terraform State File (`terraform.tfstate`)
+## 4. หัวใจสำคัญ: The Terraform State File (`terraform.tfstate`)
 
 Terraform รู้ได้อย่างไรว่าอะไรถูกสร้างไปแล้ว? คำตอบคือ **State File**:
 
@@ -1511,13 +1511,13 @@ Terraform รู้ได้อย่างไรว่าอะไรถูก�
    "ฉันต้องการ Bucket A"  <═════>   "จำไว้ว่า Bucket A ถูกสร้างแล้ว"  <═════>   GCS: gs://my-bucket-a
 ```
 
-> ⚠️ **กฎเหล็กของ Terraform State:**
+> [ข้อควรระวัง] **กฎเหล็กของ Terraform State:**
 > 1. **ห้าม Commit `terraform.tfstate` เข้า Git เด็ดขาด!** เพราะใน State อาจมี Sensitive Data หรือ Password ที่สร้างขึ้นมา
 > 2. **ต้องเก็บไว้บน Remote Backend (เช่น GCS Bucket หรือ Terraform Cloud)** เพื่อให้ทีมทำงานร่วมกันได้ และมีระบบ **State Locking** ป้องกันไม่ให้คนสองคนสั่ง Apply พร้อมกันจน State พัง
 
 ---
 
-## 💻 5. ตัวอย่างโค้ด Terraform สำหรับสร้าง Google Cloud Run (`main.tf`)
+## 5. ตัวอย่างโค้ด Terraform สำหรับสร้าง Google Cloud Run (`main.tf`)
 
 ```hcl
 terraform {
@@ -1584,7 +1584,7 @@ output "service_url" {
 
 ---
 
-## 🛠️ 6. วงจรคำสั่ง Terraform Workflow
+## 6. วงจรคำสั่ง Terraform Workflow
 
 ```text
   [ 1. terraform init ]   ──> ดาวน์โหลด Provider Plugins ที่จำเป็น (เช่น Google Cloud Provider)
@@ -1601,7 +1601,7 @@ output "service_url" {
 
 ---
 
-## ❓ 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. คำสั่ง `terraform plan` กับ `terraform apply` แตกต่างกันอย่างไร และทำไมในระดับองค์กรจึงต้องสั่ง `plan` ให้ทีม Review ก่อนสั่ง `apply` เสมอ?
 2. อาการ "Configuration Drift" คืออะไร และ Terraform สามารถตรวจจับปัญหานี้ได้อย่างไร?
 3. เพราะเหตุใดเราจึงต้องจัดเก็บ `terraform.tfstate` ไว้บน Remote Backend (เช่น GCS) พร้อมเปิดระบบ State Locking แทนที่จะเก็บไว้ในเครื่องของตนเอง?
@@ -1616,7 +1616,7 @@ output "service_url" {
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **เข้าใจความจำเป็นของ Container Orchestration:** ทำไม Docker Standalone / Compose ถึงไม่เพียงพอสำหรับระบบขนาดใหญ่
 2. **เข้าใจสถาปัตยกรรมของ Kubernetes:** แยกแยะหน้าที่ระหว่าง Control Plane (API Server, etcd, Scheduler, Controller Manager) และ Worker Nodes (kubelet, kube-proxy, containerd)
@@ -1626,7 +1626,7 @@ output "service_url" {
 
 ---
 
-## ☸️ 2. ทำไมต้องใช้ Kubernetes (K8s)?
+## 2. ทำไมต้องใช้ Kubernetes (K8s)?
 
 เมื่อระบบเติบโตจาก 1-2 Containers กลายเป็นหลายร้อย Containers บนเซิร์ฟเวอร์หลายสิบเครื่อง มนุษย์ไม่สามารถเข้าไปเฝ้าได้ตลอด 24 ชั่วโมง:
 
@@ -1640,7 +1640,7 @@ output "service_url" {
 
 ---
 
-## 🏛️ 3. สถาปัตยกรรมของ Kubernetes (K8s Architecture)
+## 3. สถาปัตยกรรมของ Kubernetes (K8s Architecture)
 
 ```text
   +─────────────────────────────────────────────────────────────────────────────+
@@ -1669,7 +1669,7 @@ output "service_url" {
 
 ---
 
-## 🧱 4. ลำดับชั้นของ Kubernetes Objects
+## 4. ลำดับชั้นของ Kubernetes Objects
 
 ```text
    Deployment (ดูแลการ Rollout, Rollback และกำหนดจำนวน Replicas: 3)
@@ -1695,7 +1695,7 @@ output "service_url" {
 
 ---
 
-## 💻 5. ตัวอย่าง Kubernetes Manifests (`deployment-and-service.yaml`)
+## 5. ตัวอย่าง Kubernetes Manifests (`deployment-and-service.yaml`)
 
 ```yaml
 # 1. นิยาม Deployment
@@ -1751,7 +1751,7 @@ spec:
 
 ---
 
-## 🛠️ 6. คำสั่ง `kubectl` ที่จำเป็นในชีวิตจริง
+## 6. คำสั่ง `kubectl` ที่จำเป็นในชีวิตจริง
 
 ```bash
 # ดูรายการ Pods และสถานะ
@@ -1770,7 +1770,7 @@ kubectl logs -f -l app=fastapi-app --tail=50
 
 ---
 
-## ❓ 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. เพราะเหตุใดเราจึงไม่ควรสร้าง `Pod` ตรงๆ แต่ควรสร้างผ่าน `Deployment` เสมอในระบบ Production?
 2. หากเราสั่ง `kubectl delete pod <pod-name>` ไป 1 ตัว ทำไมไม่กี่วินาทีต่อมาจึงมี Pod ใหม่ถูกสร้างขึ้นมาแทนที่ทันที? (อธิบายผ่านกลไก Desired State)
 3. ความแตกต่างระหว่าง `Liveness Probe` และ `Readiness Probe` ใน Kubernetes คืออะไร?
@@ -1785,7 +1785,7 @@ kubectl logs -f -l app=fastapi-app --tail=50
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **แยกแยะความแตกต่างระหว่าง Monitoring (การเฝ้าระวัง) และ Observability (การสังเกตการณ์ระบบ)** ผ่าน 3 เสาหลัก (Metrics, Logs, Traces)
 2. **เข้าใจกลไกการเก็บข้อมูลของ Prometheus (Pull-based Scraper):** การทำงานของ Target Scrape, Time-Series Database (TSDB) และ Exporters
@@ -1795,7 +1795,7 @@ kubectl logs -f -l app=fastapi-app --tail=50
 
 ---
 
-## 👁️ 2. Monitoring vs Observability
+## 2. Monitoring vs Observability
 
 ```text
   Monitoring (แบบดั้งเดิม - รู้ว่าเกิดอะไรขึ้น):
@@ -1812,7 +1812,7 @@ kubectl logs -f -l app=fastapi-app --tail=50
 
 ---
 
-## 📊 3. สถาปัตยกรรมของ Prometheus & Grafana
+## 3. สถาปัตยกรรมของ Prometheus & Grafana
 
 Prometheus ใช้โมเดลแบบ **Pull Model (Scraping)** ซึ่งเป็นเอกลักษณ์สำคัญ:
 
@@ -1837,7 +1837,7 @@ Prometheus ใช้โมเดลแบบ **Pull Model (Scraping)** ซึ่
 
 ---
 
-## 🔢 4. ชนิดของ Metrics ใน Prometheus
+## 4. ชนิดของ Metrics ใน Prometheus
 
 ```text
 1. Counter (ตัวนับที่เพิ่มขึ้นเรื่อยๆ ห้ามลดลง เว้นแต่ระบบรีสตาร์ต):
@@ -1856,7 +1856,7 @@ Prometheus ใช้โมเดลแบบ **Pull Model (Scraping)** ซึ่
 
 ---
 
-## 🎯 5. ระเบียบวิธีวัดผล: USE Method vs RED Method
+## 5. ระเบียบวิธีวัดผล: USE Method vs RED Method
 
 ### 5.1 RED Method (สำหรับ Web APIs / Microservices)
 คิดค้นโดย Tom Wilkie เพื่อติดตามประสบการณ์ของผู้ใช้งานโดยตรง:
@@ -1881,7 +1881,7 @@ Prometheus ใช้โมเดลแบบ **Pull Model (Scraping)** ซึ่
 
 ---
 
-## 💻 6. การสร้าง Expose Endpoint ใน FastAPI (`/metrics`)
+## 6. การสร้าง Expose Endpoint ใน FastAPI (`/metrics`)
 
 ```python
 from fastapi import FastAPI
@@ -1900,7 +1900,7 @@ app.mount("/metrics", metrics_app)
 
 ---
 
-## ❓ 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. ทำไมเราจึงไม่ควรนำค่า Counter (เช่น `http_requests_total`) มาพลอตกราฟตรงๆ แต่ต้องครอบด้วยฟังก์ชัน `rate()` เสมอ?
 2. ในการวิเคราะห์ Latency ของระบบ ทำไมการดูค่า **Percentile 95 (p95) หรือ Percentile 99 (p99)** ถึงสะท้อนปัญหาจริงของผู้ใช้ได้ดีกว่าค่าเฉลี่ย (Average)?
 3. อธิบายข้อดีของโมเดล Pull (ที่ Prometheus เดินไปดึงข้อมูลเอง) เทียบกับโมเดล Push (ที่แอปยิงข้อมูลไปหาเซิร์ฟเวอร์)
@@ -1915,27 +1915,27 @@ app.mount("/metrics", metrics_app)
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **วิเคราะห์ข้อจำกัดของ Unstructured Text Logs** และเปลี่ยนผ่านสู่มาตรฐาน **Structured JSON Logging**
-2. **เข้าใจสถาปัตยกรรมของ Centralized Logging Pipeline:** Log Generator ➡️ Log Shipper/Agent ➡️ Central Storage (Google Cloud Logging / Grafana Loki) ➡️ Visualization
+2. **เข้าใจสถาปัตยกรรมของ Centralized Logging Pipeline:** Log Generator -> Log Shipper/Agent -> Central Storage (Google Cloud Logging / Grafana Loki) -> Visualization
 3. **เข้าใจหลักการของ Distributed Tracing:** Spans, Root Span, Trace Context Propagation (W3C `traceparent`) ข้ามขอบเขตของ Microservices
 4. **นำมาตรฐาน OpenTelemetry (OTel)** มาใช้ในการ Instrument โค้ดเพื่อเก็บข้อมูล Telemetry
 5. **สร้างระบบ Correlation ระหว่าง Logs และ Traces:** การแนบ `trace_id` ลงใน Log ทุกบรรทัดเพื่อคลิกข้ามไปดูจังหวะที่ระบบช้าได้ทันที
 
 ---
 
-## 📜 2. Unstructured vs Structured Logging
+## 2. Unstructured vs Structured Logging
 
 ในระบบดั้งเดิม นักพัฒนามักใช้คำสั่ง `print()` แบบข้อความธรรมดา:
 
 ```text
-❌ Unstructured Log (ยากต่อการค้นหาและวิเคราะห์):
+[ไม่ผ่าน] Unstructured Log (ยากต่อการค้นหาและวิเคราะห์):
 2026-11-27 10:15:20 ERROR User 104 failed to checkout with payment gateway timeout
 
 • ปัญหา: คอมพิวเตอร์ไม่เข้าใจความหมาย ถ้าจะกรองต้องเขียน Regex ซับซ้อนและกิน CPU สูง
 -------------------------------------------------------------------------------------
-✅ Structured JSON Log (มาตรฐานสากลระดับ Production):
+[ผ่าน] Structured JSON Log (มาตรฐานสากลระดับ Production):
 {
   "timestamp": "2026-11-27T10:15:20.123Z",
   "level": "ERROR",
@@ -1954,7 +1954,7 @@ app.mount("/metrics", metrics_app)
 
 ---
 
-## 🔍 3. ทำไมต้องมี Distributed Tracing?
+## 3. ทำไมต้องมี Distributed Tracing?
 
 ในยุคของ Microservices คำขอ 1 ครั้งจากผู้ใช้อาจวิ่งผ่านบริการย่อยนับสิบตัว:
 
@@ -1971,7 +1971,7 @@ app.mount("/metrics", metrics_app)
 
 ---
 
-## 💻 4. ตัวอย่างการเขียน Structured Logger ใน Python (FastAPI)
+## 4. ตัวอย่างการเขียน Structured Logger ใน Python (FastAPI)
 
 ```python
 import logging
@@ -2013,7 +2013,7 @@ async def add_correlation_id(request: Request, call_next):
 
 ---
 
-## ❓ 5. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 5. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. เมื่อเกิดข้อผิดพลาดระดับ Production ทำไมการมี `trace_id` กำกับอยู่ในไฟล์ Log จึงช่วยลดเวลา MTTR (Mean Time to Restore) ของวิศวกรได้อย่างมหาศาล?
 2. กฎบัตร W3C Trace Context มีความสำคัญอย่างไรในการส่งข้อมูลข้าม Microservices ที่พัฒนาด้วยภาษาโปรแกรมต่างกัน (เช่น Go คุยกับ Python)?
 3. การตั้ง Log Level เช่น `DEBUG` ในสภาพแวดล้อม Production ก่อให้เกิดผลกระทบเชิงลบด้านใดบ้างต่อระบบและค่าใช้จ่ายคลาวด์?
@@ -2028,7 +2028,7 @@ async def add_correlation_id(request: Request, call_next):
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **เข้าใจปรัชญา Shift-Left Security:** การย้ายการตรวจสอบความปลอดภัยมาไว้ตั้งแต่ช่วงต้นของกระบวนการพัฒนา (Coding & CI)
 2. **จำแนกประเภทของการทดสอบความปลอดภัยใน CI/CD Pipeline:** Secret Scanning, SAST, SCA, Container Scanning, และ DAST
@@ -2038,17 +2038,17 @@ async def add_correlation_id(request: Request, call_next):
 
 ---
 
-## 🛡️ 2. The Shift-Left Security Philosophy
+## 2. The Shift-Left Security Philosophy
 
 ในอดีต ความปลอดภัย (Security) มักเป็นขั้นตอนสุดท้ายก่อนปล่อยระบบ ซึ่งทำให้ค่าใช้จ่ายในการแก้ไขสูงมาก:
 
 ```text
   Traditional Security:
-  [ Plan ➡️ Code ➡️ Build ➡️ Test ➡️ Deploy ] ──> 🛑 [ Security Audit (สัปดาห์สุดท้าย!) ]
+  [ Plan -> Code -> Build -> Test -> Deploy ] ──>  [ Security Audit (สัปดาห์สุดท้าย!) ]
   • ปัญหา: พบช่องโหว่ใหญ่ตอนใกล้เปิดตัว ต้องรื้อแก้โค้ดใหม่ทั้งหมด หรือปล่อยระบบทั้งที่มีช่องโหว่
 
   DevSecOps (Shift-Left):
-  [ Plan ➡️ 🛡️ Code ➡️ 🛡️ Build ➡️ 🛡️ Test ➡️ 🛡️ Deploy ➡️ 🛡️ Monitor ]
+  [ Plan ->  Code ->  Build ->  Test ->  Deploy ->  Monitor ]
              │           │           │
        Secret Scan    SAST/SCA    Container Scan (Trivy)
   • ตรวจสอบความปลอดภัยตั้งแต่ก้าวแรก พบเร็ว แก้ง่าย ปลอดภัยตลอดวงจรชีวิต
@@ -2056,7 +2056,7 @@ async def add_correlation_id(request: Request, call_next):
 
 ---
 
-## 🔬 3. The 4 Pillars of Automated Security Testing
+## 3. The 4 Pillars of Automated Security Testing
 
 ```text
   1. Secret Scanning (Gitleaks, Trufflehog):
@@ -2074,7 +2074,7 @@ async def add_correlation_id(request: Request, call_next):
 
 ---
 
-## 💻 4. ตัวอย่างการเพิ่ม Security Gate ใน GitHub Actions (`security.yml`)
+## 4. ตัวอย่างการเพิ่ม Security Gate ใน GitHub Actions (`security.yml`)
 
 ```yaml
 name: DevSecOps Automated Scanning
@@ -2122,14 +2122,14 @@ jobs:
         with:
           image-ref: 'local/sample-app:scan'
           format: 'table'
-          exit-code: '1' # 🌟 บังคับ Pipeline ล้มเหลวทันทีถ้าเจอช่องโหว่!
+          exit-code: '1' #  บังคับ Pipeline ล้มเหลวทันทีถ้าเจอช่องโหว่!
           ignore-unfixed: true
           severity: 'CRITICAL,HIGH'
 ```
 
 ---
 
-## ❓ 5. Review Questions (คำถามทบทวนประจำสัปดาห์)
+## 5. Review Questions (คำถามทบทวนประจำสัปดาห์)
 1. ทำไมการใช้ Base Image ชนิด `python:3.11-alpine` หรือ `python:3.11-slim` จึงมีจำนวนช่องโหว่ความปลอดภัยน้อยกว่า `python:3.11` (Full Image)?
 2. หาก Gitleaks ตรวจพบรหัสผ่านใน Git History ย้อนหลังเมื่อ 3 วันที่แล้ว แม้ว่าในโค้ดปัจจุบันจะลบออกไปแล้ว ทำไมเราจึงต้องทำการ Revoke/Rotate รหัสผ่านนั้นใหม่ทันที?
 3. อธิบายความแตกต่างระหว่าง CVE (Common Vulnerabilities and Exposures) และ CVSS (Common Vulnerability Scoring System)
@@ -2144,29 +2144,29 @@ jobs:
 
 ---
 
-## 🎯 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
+## 1. Learning Objectives (วัตถุประสงค์การเรียนรู้)
 เมื่อนิสิตศึกษาเนื้อหาประจำสัปดาห์นี้แล้ว จะสามารถ:
 1. **สังเคราะห์องค์ความรู้ทั้งหมดตลอด 15 สัปดาห์:** นำเสนอระบบซอฟต์แวร์ที่มีวงจรส่งมอบแบบ DevOps เต็มรูปแบบ
-2. **ปฏิบัติตามเกณฑ์ Live Demonstration Protocol:** สาธิตการแก้ไขโค้ดสดๆ ➡️ การรัน CI อัตโนมัติ ➡️ การ Deploy ขึ้น Google Cloud Run แบบ Zero-Downtime
+2. **ปฏิบัติตามเกณฑ์ Live Demonstration Protocol:** สาธิตการแก้ไขโค้ดสดๆ -> การรัน CI อัตโนมัติ -> การ Deploy ขึ้น Google Cloud Run แบบ Zero-Downtime
 3. **สื่อสารสถาปัตยกรรมระดับวิศวกร (Architecture Walkthrough):** อธิบายผังระบบ, CI/CD Pipeline, Security Gates, และ Observability Dashboards
 4. **จัดทำ Repository Portfolio ระดับมาตรฐานวิชาชีพ:** ปรับปรุง README, สถาปัตยกรรม และ Badges เพื่อใช้แนบในการสมัครงานตำแหน่ง Software Engineer / DevOps Engineer
 
 ---
 
-## 🏆 2. กติกาและเกณฑ์การนำเสนอโครงงานกลุ่ม (Capstone Presentation)
+## 2. กติกาและเกณฑ์การนำเสนอโครงงานกลุ่ม (Capstone Presentation)
 
 แต่ละกลุ่มจะมีเวลาในการนำเสนอรวมทั้งสิ้น **15 นาที** (แบ่งเป็น นำเสนอ 10 นาที + ถามตอบโดยอาจารย์และเพื่อนร่วมชั้น 5 นาที):
 
 ```text
   [ 0 - 3 นาที ] ──> สรุปแนวคิดของระบบ (System Overview) และผัง Architecture Diagram
-  [ 3 - 8 นาที ] ──> 🌟 Live Demonstration (สาธิตระบบสดตามขั้นตอนในหัวข้อที่ 3)
+  [ 3 - 8 นาที ] ──>  Live Demonstration (สาธิตระบบสดตามขั้นตอนในหัวข้อที่ 3)
   [ 8 - 10 นาที] ──> แสดง Observability Dashboard, Security Scan Report และปัญหาที่พบ
   [ 10 - 15 นาที]──> ถามตอบเชิงลึก (Q&A and Code Review)
 ```
 
 ---
 
-## 🎬 3. ขั้นตอนการสาธิตระบบสด (Live Demonstration Protocol)
+## 3. ขั้นตอนการสาธิตระบบสด (Live Demonstration Protocol)
 
 การสาธิตสดต้องครอบคลุม 4 สเต็ปสำคัญดังนี้:
 
@@ -2192,7 +2192,7 @@ Step 4: Observability in Action
 
 ---
 
-## 🌟 4. การปรับแต่ง Repository ให้เป็น "Portfolio ระดับเทพ"
+## 4. การปรับแต่ง Repository ให้เป็น "Portfolio ระดับเทพ"
 
 หลังจบการนำเสนอ นิสิตทุกคนควรแปลง Repo โครงงานให้กลายเป็นชิ้นงานเด่นบน GitHub โปรไฟล์ของตนเอง:
 
@@ -2205,7 +2205,7 @@ Step 4: Observability in Action
 
 ---
 
-## 🎓 5. สรุปภาพรวมองค์ความรู้ตลอดภาคการศึกษา (Course Retrospective)
+## 5. สรุปภาพรวมองค์ความรู้ตลอดภาคการศึกษา (Course Retrospective)
 
 ```text
     "DevOps ไม่ใช่เพียงแค่เครื่องมือ Docker, Kubernetes หรือ GitHub Actions

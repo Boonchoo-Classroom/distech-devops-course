@@ -10,7 +10,7 @@ $files = [
 $errors = 0;
 foreach ($files as $file) {
     if (!file_exists($file)) {
-        echo "❌ File not found: $file\n";
+        echo "[ไม่ผ่าน] File not found: $file\n";
         $errors++;
         continue;
     }
@@ -20,9 +20,9 @@ foreach ($files as $file) {
     exec("php -l " . escapeshellarg($file), $output, $return_var);
 
     if ($return_var === 0) {
-        echo "✔ Syntax OK: " . basename($file) . "\n";
+        echo "[ผ่าน] Syntax OK: " . basename($file) . "\n";
     } else {
-        echo "❌ Syntax Error in " . basename($file) . ":\n";
+        echo "[ไม่ผ่าน] Syntax Error in " . basename($file) . ":\n";
         echo implode("\n", $output) . "\n";
         $errors++;
     }

@@ -3,7 +3,7 @@
 
 ---
 
-## 🎯 วัตถุประสงค์
+## วัตถุประสงค์
 1. สามารถเขียนไฟล์ `docker-compose.yml` เพื่อจัดการ Service หลายตัว (Web API + PostgreSQL) บน Windows
 2. เข้าใจการทำงานของ Container Networking และการส่งผ่าน Environment Variables ภายใน Network เดียวกัน
 3. จัดการ Data Persistence ผ่าน Docker Named Volumes เพื่อไม่ให้ข้อมูลสูญหายเมื่อหยุด Container บน Docker Desktop
@@ -11,7 +11,7 @@
 
 ---
 
-## 📋 ขั้นตอนการปฏิบัติการ
+## ขั้นตอนการปฏิบัติการ
 
 > [!TIP]
 > บน Windows ให้ใช้คำสั่ง `docker compose` (มีวรรค - Docker Compose V2 ที่มาพร้อมกับ Docker Desktop) แทนคำสั่งแบบเก่า `docker-compose` (มีขีดกลาง)
@@ -185,7 +185,7 @@ docker compose down -v
 
 ---
 
-## 📝 งานที่ต้องส่ง (Submission)
+## งานที่ต้องส่ง (Submission)
 ถ่ายภาพหน้าจอ Windows Terminal แสดงผลลัพธ์:
 1. `docker compose ps` แสดง Service ทั้ง `api` และ `database` รันสถานะ `Up`
 2. ผลลัพธ์ของการเรียก `Invoke-RestMethod http://localhost:8080/db-check` ที่ได้ข้อความตอบกลับจากฐานข้อมูลสำเร็จ
