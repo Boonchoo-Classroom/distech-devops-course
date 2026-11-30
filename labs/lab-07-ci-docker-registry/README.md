@@ -11,6 +11,12 @@
 
 ---
 
+## ข้อกำหนดการจัดเตรียม Repository สำหรับแล็บนี้
+* **รูปแบบการใช้งาน: ทำงานต่อใน Repository เดิมจาก Lab 06 (`devops-my-app`)**
+* **คำชี้แจง:** แล็บนี้**ไม่ต้องสร้าง Repository ใหม่** ให้นิสิตเปิดโปรเจกต์ `devops-my-app` ที่มีชุดโค้ด 2-Tier และไฟล์ CI จาก Lab 06 แล้วเพิ่มไฟล์ Workflow ใหม่สำหรับการ Build & Push Container Images ขึ้นสู่ GitHub Container Registry (GHCR) ด้วย Matrix Strategy
+
+---
+
 ## ขั้นตอนการปฏิบัติการ
 
 ### 1. เขียนไฟล์ Workflow สำหรับ Publish หลาย Container `.github/workflows/docker-publish.yml`

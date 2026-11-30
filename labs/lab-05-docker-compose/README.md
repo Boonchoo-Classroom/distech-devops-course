@@ -11,6 +11,12 @@
 
 ---
 
+## ข้อกำหนดการจัดเตรียม Repository สำหรับแล็บนี้
+* **รูปแบบการใช้งาน: ต่อยอดระบบ Multi-Container ในเครื่อง (Local Multi-Container Workspace)**
+* **คำชี้แจง:** แล็บนี้เป็นการต่อยอดจากการรัน Single Container ใน Lab 04 สู่การประสานงานหลายคอนเทนเนอร์ (Web API + PostgreSQL) นิสิตสร้างโฟลเดอร์ `compose-lab/` ในเครื่องเพื่อฝึกเขียนไฟล์ `docker-compose.yml` และทำความเข้าใจกลไก Container Networking กับ Volume Persistence ด้วยตนเอง
+
+---
+
 ## ขั้นตอนการปฏิบัติการ
 
 > [!TIP]
