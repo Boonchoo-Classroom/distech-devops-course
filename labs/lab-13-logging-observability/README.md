@@ -11,6 +11,12 @@
 
 ---
 
+## ข้อกำหนดการจัดเตรียม Repository สำหรับแล็บนี้
+* **รูปแบบการใช้งาน: ทดสอบสคริปต์ในเครื่องร่วมกับ Cloud Run จาก Lab 08/09**
+* **คำชี้แจง:** แล็บนี้มุ่งเน้นการทำความเข้าใจมาตรฐาน Structured JSON Logging นิสิตสร้างโฟลเดอร์ `logging-lab/` ในเครื่องเพื่อทดสอบการจัดรูปแบบ Log Record และนำ Cloud Run Service ประจำตัวที่สร้างไว้ใน Lab 08/09 มาใช้จำลอง Error Requests เพื่อฝึกสืบค้นและตั้ง Alert บน Google Cloud Logs Explorer
+
+---
+
 ## ขั้นตอนการปฏิบัติการ
 
 ### 1. การเขียน Structured Logging ใน Python บน Windows

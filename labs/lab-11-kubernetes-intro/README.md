@@ -11,6 +11,12 @@
 
 ---
 
+## ข้อกำหนดการจัดเตรียม Repository สำหรับแล็บนี้
+* **รูปแบบการใช้งาน: สร้างโฟลเดอร์ Kubernetes Manifests (`k8s/`) ในเครื่อง**
+* **คำชี้แจง:** แล็บนี้มุ่งเน้นการทำความเข้าใจสถาปัตยกรรมของ Container Orchestration นิสิตสร้างโฟลเดอร์ `k8s/` ในเครื่องเพื่อฝึกเขียนไฟล์ YAML Manifests (`deployment.yaml` และ `service.yaml`) ด้วยตนเอง และสั่ง Deploy ตรวจสอบสถานะ Pods ผ่านคำสั่ง `kubectl` บน Cluster ของ Docker Desktop
+
+---
+
 ## ขั้นตอนการปฏิบัติการ
 
 ### 1. เปิดใช้งาน Kubernetes บน Windows

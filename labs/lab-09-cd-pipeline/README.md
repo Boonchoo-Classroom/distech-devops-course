@@ -11,6 +11,12 @@
 
 ---
 
+## ข้อกำหนดการจัดเตรียม Repository สำหรับแล็บนี้ (ผสาน GitHub กับ GCP)
+* **รูปแบบการใช้งาน: ทำงานต่อใน Repository เดิมจาก Lab 06/07 (`devops-my-app`) ร่วมกับ GCP Project จาก Lab 08**
+* **คำชี้แจง:** แล็บนี้คือการเชื่อมโยงระบบเข้าด้วยกันแบบ End-to-End นิสิตจะนำ Repository `devops-my-app` บน GitHub มากำหนดค่า GitHub Actions Secrets และ Workload Identity Federation (WIF) เพื่อผูกสิทธิ์เข้ากับ Google Cloud Project ประจำตัวจาก Lab 08 เพื่อให้ระบบ Deploy สู่ Cloud Run อัตโนมัติเมื่อมีการ Push/Merge เข้ากิ่ง `main`
+
+---
+
 ## ขั้นตอนการปฏิบัติการ
 
 ### 1. การตั้งค่าสิทธิ์บน GCP ผ่าน PowerShell
